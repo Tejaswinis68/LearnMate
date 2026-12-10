@@ -1,0 +1,1652 @@
+{
+ "domains": [
+  {
+   "id": "c",
+   "name": "C Programming",
+   "desc": "Test your grip on memory, pointers, arrays and the building blocks of systems programming.",
+   "docs": [
+    "cppreference C reference",
+    "https://en.cppreference.com/w/c"
+   ],
+   "topics": [
+    {
+     "name": "Variables and Data Types",
+     "tip": "Know each type's size and range, and when implicit conversion happens.",
+     "tasks": [
+      "Print sizeof for char, int, float and double on your machine",
+      "Write a program that shows integer division next to float division"
+     ]
+    },
+    {
+     "name": "Operators",
+     "tip": "Learn precedence and associativity; add parentheses when unsure.",
+     "tasks": [
+      "Write a truth-table program for &&, || and !",
+      "Solve 5 expressions mixing %, / and ++ by hand, then verify them"
+     ]
+    },
+    {
+     "name": "Conditional Statements",
+     "tip": "Remember = assigns and == compares. Watch for stray semicolons after if.",
+     "tasks": [
+      "Build a grade calculator with if-else-if",
+      "Rewrite it using switch"
+     ]
+    },
+    {
+     "name": "Loops",
+     "tip": "Trace loops by hand with a table of variable values.",
+     "tasks": [
+      "Print a number pyramid with nested for loops",
+      "Write a while loop that sums the digits of a number"
+     ]
+    },
+    {
+     "name": "Arrays",
+     "tip": "Indexes start at 0 and C does not check bounds for you.",
+     "tasks": [
+      "Reverse an array in place",
+      "Find the second largest element in a single pass"
+     ]
+    },
+    {
+     "name": "Strings",
+     "tip": "A C string is a char array that ends with a null character.",
+     "tasks": [
+      "Implement strlen and strcpy yourself",
+      "Check whether a string is a palindrome"
+     ]
+    },
+    {
+     "name": "Pointers",
+     "tip": "Draw boxes for variables and arrows for pointers before you code.",
+     "tasks": [
+      "Write swap(int *a, int *b) and test it",
+      "Traverse an array using only pointer arithmetic"
+     ]
+    },
+    {
+     "name": "Functions",
+     "tip": "C passes arguments by value. Use pointers to change the caller's data.",
+     "tasks": [
+      "Write functions for factorial and gcd",
+      "Write a recursive Fibonacci and trace its calls"
+     ]
+    },
+    {
+     "name": "Structures and Unions",
+     "tip": "Struct members each get storage. Union members share one block.",
+     "tasks": [
+      "Create a struct Student and print an array of students",
+      "Print sizeof for a struct and a union with the same members"
+     ]
+    },
+    {
+     "name": "File Handling",
+     "tip": "Always check fopen for NULL and call fclose when done.",
+     "tasks": [
+      "Write 5 lines to a text file, then read them back",
+      "Count the words in a file"
+     ]
+    },
+    {
+     "name": "Dynamic Memory Allocation",
+     "tip": "Every malloc needs a matching free. Never use memory after freeing it.",
+     "tasks": [
+      "Create a dynamic array that grows with realloc",
+      "Run a small program under AddressSanitizer to find a leak"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "c-1",
+     "topic": "Variables and Data Types",
+     "type": "output",
+     "question": "What does this program print?",
+     "code": "char c = 'A';\nprintf(\"%d\", c);",
+     "options": [
+      "A",
+      "65",
+      "97",
+      "Compile error"
+     ],
+     "answer": 1,
+     "explanation": "%d prints the character code. The ASCII code of A is 65."
+    },
+    {
+     "id": "c-2",
+     "topic": "Variables and Data Types",
+     "type": "output",
+     "question": "What does this program print?",
+     "code": "int x = 5;\nfloat y = x / 2;\nprintf(\"%.1f\", y);",
+     "options": [
+      "2.5",
+      "2.0",
+      "3.0",
+      "2"
+     ],
+     "answer": 1,
+     "explanation": "x / 2 is integer division and gives 2 before it is stored in the float."
+    },
+    {
+     "id": "c-3",
+     "topic": "Operators",
+     "type": "output",
+     "question": "What does this program print?",
+     "code": "int a = 10, b = 3;\nprintf(\"%d\", a % b + a / b);",
+     "options": [
+      "4",
+      "3",
+      "6",
+      "13"
+     ],
+     "answer": 0,
+     "explanation": "10 % 3 is 1 and 10 / 3 is 3, so the sum is 4."
+    },
+    {
+     "id": "c-4",
+     "topic": "Operators",
+     "type": "output",
+     "question": "What does this program print?",
+     "code": "printf(\"%d\", 5 > 3 && 2 > 4);",
+     "options": [
+      "1",
+      "0",
+      "5",
+      "Compile error"
+     ],
+     "answer": 1,
+     "explanation": "&& needs both sides true. 2 > 4 is false, so the result is 0."
+    },
+    {
+     "id": "c-5",
+     "topic": "Conditional Statements",
+     "type": "error",
+     "question": "What is printed, and why?",
+     "code": "int x = 5;\nif (x = 0)\n    printf(\"Zero\");\nelse\n    printf(\"Nonzero\");",
+     "options": [
+      "Zero",
+      "Nonzero",
+      "Compile error",
+      "Nothing"
+     ],
+     "answer": 1,
+     "explanation": "x = 0 assigns 0, so the condition is false and the else branch runs. Use == to compare."
+    },
+    {
+     "id": "c-6",
+     "topic": "Conditional Statements",
+     "type": "error",
+     "question": "What does this program print?",
+     "code": "int x = 3;\nif (x > 5);\n    printf(\"big\");",
+     "options": [
+      "Nothing",
+      "big",
+      "Compile error",
+      "big only when x > 5"
+     ],
+     "answer": 1,
+     "explanation": "The semicolon ends the if statement, so printf always runs."
+    },
+    {
+     "id": "c-7",
+     "topic": "Loops",
+     "type": "output",
+     "question": "What does this program print?",
+     "code": "for (int i = 0; i < 5; i++) {\n    if (i == 2) continue;\n    printf(\"%d \", i);\n}",
+     "options": [
+      "0 1 3 4",
+      "0 1",
+      "0 1 2 3 4",
+      "1 3 4"
+     ],
+     "answer": 0,
+     "explanation": "continue skips the printf when i is 2."
+    },
+    {
+     "id": "c-8",
+     "topic": "Loops",
+     "type": "error",
+     "question": "What is wrong with this loop?",
+     "code": "int i = 0;\nwhile (i < 3) {\n    printf(\"%d \", i);\n}",
+     "options": [
+      "Syntax error in the condition",
+      "i is never incremented, so the loop never ends",
+      "printf needs a newline",
+      "i must be unsigned"
+     ],
+     "answer": 1,
+     "explanation": "Nothing changes i, so i < 3 stays true forever."
+    },
+    {
+     "id": "c-9",
+     "topic": "Arrays",
+     "type": "output",
+     "question": "What does this program print?",
+     "code": "int arr[5] = {1, 2, 3};\nprintf(\"%d\", arr[4]);",
+     "options": [
+      "0",
+      "A garbage value",
+      "3",
+      "Compile error"
+     ],
+     "answer": 0,
+     "explanation": "When an initializer list is shorter than the array, the remaining elements become 0."
+    },
+    {
+     "id": "c-10",
+     "topic": "Arrays",
+     "type": "error",
+     "question": "What is the problem?",
+     "code": "int a[3] = {1, 2, 3};\na[3] = 4;",
+     "options": [
+      "Index 3 is out of bounds; valid indexes are 0 to 2",
+      "Arrays cannot be changed after initialisation",
+      "The array needs size 4",
+      "There is no problem"
+     ],
+     "answer": 0,
+     "explanation": "An array of 3 elements has indexes 0, 1 and 2. Writing a[3] is undefined behavior."
+    },
+    {
+     "id": "c-11",
+     "topic": "Strings",
+     "type": "analysis",
+     "question": "What does this program print?",
+     "code": "char s[] = \"hello\";\nprintf(\"%zu\", sizeof(s));",
+     "options": [
+      "5",
+      "6",
+      "4",
+      "Undefined"
+     ],
+     "answer": 1,
+     "explanation": "sizeof counts the 5 letters plus the terminating null character."
+    },
+    {
+     "id": "c-12",
+     "topic": "Strings",
+     "type": "analysis",
+     "question": "What prints, and why?",
+     "code": "char a[] = \"cat\";\nchar b[] = \"cat\";\nif (a == b) printf(\"same\");\nelse printf(\"different\");",
+     "options": [
+      "same, because the contents match",
+      "different, because == compares addresses",
+      "Compile error",
+      "same, because both are literals"
+     ],
+     "answer": 1,
+     "explanation": "Arrays decay to pointers, so == compares addresses. Use strcmp to compare contents."
+    },
+    {
+     "id": "c-13",
+     "topic": "Pointers",
+     "type": "output",
+     "question": "What does this program print?",
+     "code": "int a = 10;\nint *p = &a;\n*p = 20;\nprintf(\"%d\", a);",
+     "options": [
+      "10",
+      "20",
+      "The address of a",
+      "Compile error"
+     ],
+     "answer": 1,
+     "explanation": "*p = 20 writes through the pointer into a."
+    },
+    {
+     "id": "c-14",
+     "topic": "Pointers",
+     "type": "output",
+     "question": "What does this program print?",
+     "code": "int arr[3] = {10, 20, 30};\nint *p = arr;\nprintf(\"%d\", *(p + 2));",
+     "options": [
+      "10",
+      "20",
+      "30",
+      "An address"
+     ],
+     "answer": 2,
+     "explanation": "p + 2 points to the third element, which is 30."
+    },
+    {
+     "id": "c-15",
+     "topic": "Functions",
+     "type": "scenario",
+     "question": "After calling swap(x, y) with x = 1 and y = 2, what are x and y?",
+     "code": "void swap(int a, int b) {\n    int t = a;\n    a = b;\n    b = t;\n}",
+     "options": [
+      "x = 2, y = 1",
+      "x = 1, y = 2",
+      "Compile error",
+      "Undefined"
+     ],
+     "answer": 1,
+     "explanation": "C passes by value, so swap changes copies. Pass pointers to change the originals."
+    },
+    {
+     "id": "c-16",
+     "topic": "Functions",
+     "type": "output",
+     "question": "What does this program print?",
+     "code": "int sq(int n) { return n * n; }\nprintf(\"%d\", sq(sq(2)));",
+     "options": [
+      "4",
+      "8",
+      "16",
+      "2"
+     ],
+     "answer": 2,
+     "explanation": "sq(2) is 4 and sq(4) is 16."
+    },
+    {
+     "id": "c-17",
+     "topic": "Structures and Unions",
+     "type": "concept",
+     "question": "A union has an int member (4 bytes) and a double member (8 bytes). On a typical system, its size is…",
+     "code": "",
+     "options": [
+      "12 bytes",
+      "8 bytes",
+      "4 bytes",
+      "16 bytes"
+     ],
+     "answer": 1,
+     "explanation": "Union members share memory, so its size is that of the largest member."
+    },
+    {
+     "id": "c-18",
+     "topic": "Structures and Unions",
+     "type": "concept",
+     "question": "Which expression reads x through the pointer p?",
+     "code": "struct Point { int x, y; } *p;",
+     "options": [
+      "p.x",
+      "p->x",
+      "p::x",
+      "&p.x"
+     ],
+     "answer": 1,
+     "explanation": "-> accesses a member through a pointer to a struct."
+    },
+    {
+     "id": "c-19",
+     "topic": "File Handling",
+     "type": "concept",
+     "question": "Which fopen mode opens a text file to add data at the end, creating it if it does not exist?",
+     "code": "",
+     "options": [
+      "\"r\"",
+      "\"w\"",
+      "\"a\"",
+      "\"r+\""
+     ],
+     "answer": 2,
+     "explanation": "\"a\" appends and creates the file when it is missing."
+    },
+    {
+     "id": "c-20",
+     "topic": "File Handling",
+     "type": "scenario",
+     "question": "A program reads settings.txt, which may not exist. What should it check right after fopen()?",
+     "code": "",
+     "options": [
+      "Whether the returned FILE pointer is NULL",
+      "Whether the file size is zero",
+      "Whether fclose() returns 0",
+      "Nothing, fopen always succeeds"
+     ],
+     "answer": 0,
+     "explanation": "fopen returns NULL on failure, so always test the pointer before using it."
+    },
+    {
+     "id": "c-21",
+     "topic": "Dynamic Memory Allocation",
+     "type": "error",
+     "question": "What problem does this code have?",
+     "code": "for (int i = 0; i < 1000; i++) {\n    int *p = malloc(100 * sizeof(int));\n    p[0] = i;\n}",
+     "options": [
+      "Memory leak: the blocks are never freed",
+      "Stack overflow",
+      "Segmentation fault on the first pass",
+      "No problem"
+     ],
+     "answer": 0,
+     "explanation": "Each iteration loses the only pointer to the block. Call free(p) before the next pass."
+    },
+    {
+     "id": "c-22",
+     "topic": "Dynamic Memory Allocation",
+     "type": "concept",
+     "question": "How does calloc differ from malloc?",
+     "code": "",
+     "options": [
+      "calloc zero-initialises the memory",
+      "calloc allocates on the stack",
+      "calloc memory cannot be freed",
+      "calloc returns an int"
+     ],
+     "answer": 0,
+     "explanation": "calloc sets every allocated byte to zero. malloc leaves it uninitialised."
+    }
+   ]
+  },
+  {
+   "id": "java",
+   "name": "Java Programming",
+   "desc": "Check your object-oriented thinking: classes, inheritance, interfaces, exceptions and collections.",
+   "docs": [
+    "Oracle Java Tutorials",
+    "https://docs.oracle.com/javase/tutorial/"
+   ],
+   "topics": [
+    {
+     "name": "Variables and Data Types",
+     "tip": "Know primitives versus references, and when a cast loses data.",
+     "tasks": [
+      "Write a program that shows widening and narrowing casts",
+      "Print MIN_VALUE and MAX_VALUE for int, long, float and double"
+     ]
+    },
+    {
+     "name": "Classes and Objects",
+     "tip": "Objects are reached through references. Copying a reference does not copy the object.",
+     "tasks": [
+      "Model a BankAccount class with fields and methods",
+      "Show how static and instance fields differ using two objects"
+     ]
+    },
+    {
+     "name": "Constructors",
+     "tip": "Once you write any constructor, Java stops supplying the default one.",
+     "tasks": [
+      "Add overloaded constructors to a Book class",
+      "Chain constructors with this(...)"
+     ]
+    },
+    {
+     "name": "Inheritance",
+     "tip": "Use extends for is-a relationships and super to reach the parent.",
+     "tasks": [
+      "Build Vehicle, Car and Bike classes",
+      "Override toString in a subclass and call super.toString()"
+     ]
+    },
+    {
+     "name": "Polymorphism",
+     "tip": "Overriding is decided at run time. Overloading is decided at compile time.",
+     "tasks": [
+      "Put Circle and Rectangle objects in a Shape array and call area()",
+      "Write three overloaded print methods"
+     ]
+    },
+    {
+     "name": "Abstraction",
+     "tip": "Abstract classes share code. Abstract methods force subclasses to implement them.",
+     "tasks": [
+      "Make an abstract Employee class with abstract calculatePay()",
+      "Write two lines on when to pick an abstract class over an interface"
+     ]
+    },
+    {
+     "name": "Interfaces",
+     "tip": "A class must implement every interface method unless it is abstract.",
+     "tasks": [
+      "Define a Payable interface and implement it twice",
+      "Add a default method to an interface"
+     ]
+    },
+    {
+     "name": "Exception Handling",
+     "tip": "Catch specific exceptions first. The finally block always runs.",
+     "tasks": [
+      "Write a method that throws a custom checked exception",
+      "Read a file with try-with-resources"
+     ]
+    },
+    {
+     "name": "Packages",
+     "tip": "Packages group classes and control package-private access.",
+     "tasks": [
+      "Split a small project into model, service and util packages",
+      "Practise import and static import statements"
+     ]
+    },
+    {
+     "name": "Collections",
+     "tip": "Pick List for order, Set for uniqueness and Map for key-value lookup.",
+     "tasks": [
+      "Count word frequency with a HashMap",
+      "Sort a list of objects with a Comparator"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "java-1",
+     "topic": "Variables and Data Types",
+     "type": "output",
+     "question": "What does this program print?",
+     "code": "int x = (int) 7.9;\nSystem.out.println(x);",
+     "options": [
+      "8",
+      "7",
+      "7.9",
+      "Compile error"
+     ],
+     "answer": 1,
+     "explanation": "Casting a double to int truncates the fraction."
+    },
+    {
+     "id": "java-2",
+     "topic": "Variables and Data Types",
+     "type": "output",
+     "question": "What does this program print?",
+     "code": "int a = 5;\ndouble b = a / 2;\nSystem.out.println(b);",
+     "options": [
+      "2.5",
+      "2.0",
+      "2",
+      "3.0"
+     ],
+     "answer": 1,
+     "explanation": "a / 2 is integer division (2), which is then widened to 2.0."
+    },
+    {
+     "id": "java-3",
+     "topic": "Classes and Objects",
+     "type": "scenario",
+     "question": "What does this program print?",
+     "code": "Student a = new Student();\na.name = \"Asha\";\nStudent b = a;\nb.name = \"Ravi\";\nSystem.out.println(a.name);",
+     "options": [
+      "Asha",
+      "Ravi",
+      "null",
+      "Compile error"
+     ],
+     "answer": 1,
+     "explanation": "a and b refer to the same object, so the change shows through both."
+    },
+    {
+     "id": "java-4",
+     "topic": "Classes and Objects",
+     "type": "analysis",
+     "question": "After three objects are created, what is Counter.count?",
+     "code": "class Counter {\n    static int count;\n    Counter() { count++; }\n}",
+     "options": [
+      "1",
+      "3",
+      "0",
+      "It differs for each object"
+     ],
+     "answer": 1,
+     "explanation": "A static field belongs to the class and is shared by all objects."
+    },
+    {
+     "id": "java-5",
+     "topic": "Constructors",
+     "type": "error",
+     "question": "What happens when this code is compiled?",
+     "code": "class Car {\n    Car(String model) { }\n}\nCar c = new Car();",
+     "options": [
+      "Compile error: no matching no-argument constructor",
+      "It runs with model = null",
+      "Runtime exception",
+      "It compiles with a warning"
+     ],
+     "answer": 0,
+     "explanation": "Defining any constructor removes the default one, so new Car() has nothing to call."
+    },
+    {
+     "id": "java-6",
+     "topic": "Constructors",
+     "type": "concept",
+     "question": "Which statement about constructors is true?",
+     "code": "",
+     "options": [
+      "It has no return type and shares the class name",
+      "It must return void",
+      "It can be called like a normal method",
+      "It must be static"
+     ],
+     "answer": 0,
+     "explanation": "A constructor has the class name and no return type."
+    },
+    {
+     "id": "java-7",
+     "topic": "Inheritance",
+     "type": "concept",
+     "question": "Which keyword lets a subclass constructor call its parent constructor?",
+     "code": "",
+     "options": [
+      "this",
+      "super",
+      "parent",
+      "extends"
+     ],
+     "answer": 1,
+     "explanation": "super(...) calls the parent constructor."
+    },
+    {
+     "id": "java-8",
+     "topic": "Inheritance",
+     "type": "concept",
+     "question": "Java does not let a class extend two classes. Which feature gives similar flexibility?",
+     "code": "",
+     "options": [
+      "Implementing multiple interfaces",
+      "Static methods",
+      "Final classes",
+      "Operator overloading"
+     ],
+     "answer": 0,
+     "explanation": "A class can implement any number of interfaces."
+    },
+    {
+     "id": "java-9",
+     "topic": "Polymorphism",
+     "type": "output",
+     "question": "What does this program print?",
+     "code": "class Animal { void sound() { System.out.println(\"...\"); } }\nclass Dog extends Animal {\n    void sound() { System.out.println(\"Woof\"); }\n}\nAnimal a = new Dog();\na.sound();",
+     "options": [
+      "...",
+      "Woof",
+      "Compile error",
+      "Nothing"
+     ],
+     "answer": 1,
+     "explanation": "The method that runs depends on the actual object (Dog), not the reference type."
+    },
+    {
+     "id": "java-10",
+     "topic": "Polymorphism",
+     "type": "concept",
+     "question": "Method overloading is resolved at…",
+     "code": "",
+     "options": [
+      "compile time",
+      "run time",
+      "load time",
+      "link time"
+     ],
+     "answer": 0,
+     "explanation": "The compiler picks the overload from the argument types."
+    },
+    {
+     "id": "java-11",
+     "topic": "Abstraction",
+     "type": "concept",
+     "question": "Which of these cannot be instantiated directly with new?",
+     "code": "",
+     "options": [
+      "A concrete class",
+      "An abstract class",
+      "A final class",
+      "A static nested class"
+     ],
+     "answer": 1,
+     "explanation": "Abstract classes can only be instantiated through a concrete subclass."
+    },
+    {
+     "id": "java-12",
+     "topic": "Abstraction",
+     "type": "error",
+     "question": "What is the problem?",
+     "code": "abstract class Shape { abstract double area(); }\nclass Circle extends Shape { }",
+     "options": [
+      "Circle must implement area() or be declared abstract",
+      "Shape needs a constructor",
+      "abstract methods need a body",
+      "There is no problem"
+     ],
+     "answer": 0,
+     "explanation": "A concrete subclass has to implement every inherited abstract method."
+    },
+    {
+     "id": "java-13",
+     "topic": "Interfaces",
+     "type": "error",
+     "question": "What happens when this code is compiled?",
+     "code": "interface Drawable { void draw(); }\nclass Box implements Drawable { }",
+     "options": [
+      "Compile error: Box does not implement draw()",
+      "It runs fine",
+      "Runtime error when draw() is called",
+      "A warning only"
+     ],
+     "answer": 0,
+     "explanation": "A non-abstract class must implement all interface methods."
+    },
+    {
+     "id": "java-14",
+     "topic": "Interfaces",
+     "type": "concept",
+     "question": "Unless marked otherwise, methods declared in an interface are implicitly…",
+     "code": "",
+     "options": [
+      "private",
+      "public and abstract",
+      "protected",
+      "final"
+     ],
+     "answer": 1,
+     "explanation": "Interface methods are public and abstract by default."
+    },
+    {
+     "id": "java-15",
+     "topic": "Exception Handling",
+     "type": "output",
+     "question": "What does this program print?",
+     "code": "try {\n    int r = 10 / 0;\n} catch (ArithmeticException e) {\n    System.out.print(\"A\");\n} finally {\n    System.out.print(\"B\");\n}",
+     "options": [
+      "A",
+      "B",
+      "AB",
+      "Compile error"
+     ],
+     "answer": 2,
+     "explanation": "The exception is caught (A), then finally always runs (B)."
+    },
+    {
+     "id": "java-16",
+     "topic": "Exception Handling",
+     "type": "error",
+     "question": "What is wrong with this code?",
+     "code": "try { /* ... */ }\ncatch (Exception e) { }\ncatch (ArithmeticException e) { }",
+     "options": [
+      "Compile error: the second catch is unreachable",
+      "It works and both blocks can run",
+      "Runtime error",
+      "Only the second block runs"
+     ],
+     "answer": 0,
+     "explanation": "Exception already covers ArithmeticException, so put the specific catch first."
+    },
+    {
+     "id": "java-17",
+     "topic": "Packages",
+     "type": "concept",
+     "question": "A member with no access modifier is visible…",
+     "code": "",
+     "options": [
+      "everywhere",
+      "only within its own package",
+      "only inside its own class",
+      "in subclasses in any package"
+     ],
+     "answer": 1,
+     "explanation": "No modifier means package-private access."
+    },
+    {
+     "id": "java-18",
+     "topic": "Packages",
+     "type": "concept",
+     "question": "A file at com/learnmate/model/User.java should begin with which declaration?",
+     "code": "",
+     "options": [
+      "package com.learnmate.model;",
+      "import com.learnmate.model;",
+      "namespace com.learnmate.model;",
+      "module com.learnmate.model;"
+     ],
+     "answer": 0,
+     "explanation": "The package statement must match the folder path."
+    },
+    {
+     "id": "java-19",
+     "topic": "Collections",
+     "type": "output",
+     "question": "What does this program print?",
+     "code": "List<Integer> l = new ArrayList<>();\nl.add(1); l.add(2); l.add(1);\nSystem.out.println(l.size());",
+     "options": [
+      "2",
+      "3",
+      "1",
+      "Compile error"
+     ],
+     "answer": 1,
+     "explanation": "A List allows duplicates, so all three elements are kept."
+    },
+    {
+     "id": "java-20",
+     "topic": "Collections",
+     "type": "output",
+     "question": "What does this program print?",
+     "code": "Map<String,Integer> m = new HashMap<>();\nm.put(\"a\", 1);\nm.put(\"a\", 2);\nSystem.out.println(m.get(\"a\"));",
+     "options": [
+      "1",
+      "2",
+      "null",
+      "3"
+     ],
+     "answer": 1,
+     "explanation": "Putting an existing key replaces its value."
+    }
+   ]
+  },
+  {
+   "id": "web",
+   "name": "Web Development",
+   "desc": "Measure your front-end skills from semantic HTML and CSS to JavaScript, the DOM and React.",
+   "docs": [
+    "MDN Web Docs",
+    "https://developer.mozilla.org/"
+   ],
+   "topics": [
+    {
+     "name": "HTML",
+     "tip": "Prefer semantic elements over generic divs.",
+     "tasks": [
+      "Build a page with header, nav, main, section and footer",
+      "Add a form with labels and the right input types"
+     ]
+    },
+    {
+     "name": "CSS",
+     "tip": "Learn the box model, specificity and the cascade.",
+     "tasks": [
+      "Build a card layout with Flexbox",
+      "Rebuild it with CSS Grid"
+     ]
+    },
+    {
+     "name": "JavaScript",
+     "tip": "Understand type coercion, scope and closures.",
+     "tasks": [
+      "Solve 5 array problems with map, filter and reduce",
+      "Write a closure that builds a counter"
+     ]
+    },
+    {
+     "name": "DOM Manipulation",
+     "tip": "Select with querySelector and update with textContent.",
+     "tasks": [
+      "Build a to-do list that adds and removes items",
+      "Handle clicks on many items with event delegation"
+     ]
+    },
+    {
+     "name": "Responsive Web Design",
+     "tip": "Design mobile first and add media queries as space grows.",
+     "tasks": [
+      "Make a three-column layout collapse to one column on phones",
+      "Use clamp() for fluid font sizes"
+     ]
+    },
+    {
+     "name": "React Basics",
+     "tip": "Think of the UI as a function of state, written in JSX.",
+     "tasks": [
+      "Create a React app and render a list of items",
+      "Write a component that uses useState"
+     ]
+    },
+    {
+     "name": "Components",
+     "tip": "Keep components small and give list items stable keys.",
+     "tasks": [
+      "Split a profile page into Header, Avatar and Details components",
+      "Render a list with map and unique keys"
+     ]
+    },
+    {
+     "name": "Props and State",
+     "tip": "Props flow down and are read-only. State belongs to one component.",
+     "tasks": [
+      "Build a counter with a prop for the step size",
+      "Lift state up so two siblings share a value"
+     ]
+    },
+    {
+     "name": "API Integration",
+     "tip": "Check res.ok and handle loading and error states.",
+     "tasks": [
+      "Fetch and display data from a public JSON API",
+      "Add a loading spinner and an error message"
+     ]
+    },
+    {
+     "name": "Frontend Development",
+     "tip": "Care about performance and accessibility from the start.",
+     "tasks": [
+      "Run a Lighthouse audit on one of your pages",
+      "Fix two accessibility issues it reports"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "web-1",
+     "topic": "HTML",
+     "type": "concept",
+     "question": "Which element is the semantic choice for a block of primary navigation links?",
+     "code": "",
+     "options": [
+      "<div class=\"links\">",
+      "<nav>",
+      "<section>",
+      "<menu>"
+     ],
+     "answer": 1,
+     "explanation": "<nav> tells browsers and assistive tools that this block is navigation."
+    },
+    {
+     "id": "web-2",
+     "topic": "HTML",
+     "type": "concept",
+     "question": "Which attribute gives an image a text alternative for screen readers?",
+     "code": "",
+     "options": [
+      "title",
+      "alt",
+      "caption",
+      "label"
+     ],
+     "answer": 1,
+     "explanation": "The alt attribute holds the alternative text."
+    },
+    {
+     "id": "web-3",
+     "topic": "CSS",
+     "type": "analysis",
+     "question": "What margins does .box get?",
+     "code": ".box { margin: 10px 20px; }",
+     "options": [
+      "10px top and bottom, 20px left and right",
+      "20px top and bottom, 10px left and right",
+      "10px on all sides",
+      "10px top, 20px bottom"
+     ],
+     "answer": 0,
+     "explanation": "Two values mean vertical first, then horizontal."
+    },
+    {
+     "id": "web-4",
+     "topic": "CSS",
+     "type": "output",
+     "question": "What colour is the text?",
+     "code": "#a { color: red; }\n.b { color: blue; }\n/* <p id=\"a\" class=\"b\">Hi</p> */",
+     "options": [
+      "Red",
+      "Blue",
+      "Black",
+      "Purple"
+     ],
+     "answer": 0,
+     "explanation": "An ID selector has higher specificity than a class selector."
+    },
+    {
+     "id": "web-5",
+     "topic": "JavaScript",
+     "type": "output",
+     "question": "What does this log?",
+     "code": "console.log(\"5\" - 2, \"5\" + 2);",
+     "options": [
+      "3 7",
+      "3 52",
+      "52 3",
+      "NaN 52"
+     ],
+     "answer": 1,
+     "explanation": "- converts to numbers (3). + with a string concatenates (\"52\")."
+    },
+    {
+     "id": "web-6",
+     "topic": "JavaScript",
+     "type": "output",
+     "question": "What does this log?",
+     "code": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
+     "options": [
+      "0 1 2",
+      "3 3 3",
+      "2 2 2",
+      "undefined three times"
+     ],
+     "answer": 1,
+     "explanation": "var is function scoped, so every callback sees i after the loop ends (3). let would give 0 1 2."
+    },
+    {
+     "id": "web-7",
+     "topic": "DOM Manipulation",
+     "type": "error",
+     "question": "Why does this fail to find the element?",
+     "code": "document.getElementById(\"#title\").textContent = \"Hi\";",
+     "options": [
+      "getElementById takes the id without the # symbol",
+      "textContent is read-only",
+      "IDs must be uppercase",
+      "It has to be called on window"
+     ],
+     "answer": 0,
+     "explanation": "Use getElementById(\"title\"). The # belongs to querySelector."
+    },
+    {
+     "id": "web-8",
+     "topic": "DOM Manipulation",
+     "type": "scenario",
+     "question": "You show text typed by users in the page. Which property is safer than innerHTML?",
+     "code": "",
+     "options": [
+      "textContent",
+      "outerHTML",
+      "insertAdjacentHTML",
+      "document.write"
+     ],
+     "answer": 0,
+     "explanation": "textContent inserts plain text, so injected markup is not executed."
+    },
+    {
+     "id": "web-9",
+     "topic": "Responsive Web Design",
+     "type": "concept",
+     "question": "Which meta tag makes a page scale correctly on mobile screens?",
+     "code": "",
+     "options": [
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "<meta name=\"responsive\" content=\"true\">",
+      "<meta name=\"mobile\" content=\"on\">",
+      "<meta charset=\"utf-8\">"
+     ],
+     "answer": 0,
+     "explanation": "The viewport meta tag sets the layout width to the device width."
+    },
+    {
+     "id": "web-10",
+     "topic": "Responsive Web Design",
+     "type": "analysis",
+     "question": "When is .menu hidden?",
+     "code": "@media (max-width: 600px) {\n  .menu { display: none; }\n}",
+     "options": [
+      "When the viewport is 600px wide or less",
+      "When the viewport is wider than 600px",
+      "Only when printing",
+      "Always"
+     ],
+     "answer": 0,
+     "explanation": "max-width: 600px matches viewports up to 600px."
+    },
+    {
+     "id": "web-11",
+     "topic": "React Basics",
+     "type": "concept",
+     "question": "What does JSX compile to?",
+     "code": "",
+     "options": [
+      "Plain JavaScript function calls such as React.createElement",
+      "Native HTML strings",
+      "CSS modules",
+      "WebAssembly"
+     ],
+     "answer": 0,
+     "explanation": "JSX is syntax sugar for JavaScript calls that build elements."
+    },
+    {
+     "id": "web-12",
+     "topic": "React Basics",
+     "type": "concept",
+     "question": "Which hook adds local state to a function component?",
+     "code": "",
+     "options": [
+      "useEffect",
+      "useState",
+      "useRef",
+      "useMemo"
+     ],
+     "answer": 1,
+     "explanation": "useState returns the value and a setter."
+    },
+    {
+     "id": "web-13",
+     "topic": "Components",
+     "type": "concept",
+     "question": "Why must a React component name start with a capital letter?",
+     "code": "",
+     "options": [
+      "Lowercase names are treated as built-in HTML tags",
+      "It is only a style convention",
+      "Capitals make it faster",
+      "Lowercase names are reserved for hooks"
+     ],
+     "answer": 0,
+     "explanation": "<card /> is read as an HTML element, while <Card /> is read as a component."
+    },
+    {
+     "id": "web-14",
+     "topic": "Components",
+     "type": "scenario",
+     "question": "React warns about a missing prop here. Which one, and why?",
+     "code": "items.map(item => <li>{item.name}</li>)",
+     "options": [
+      "key, so React can track list items between renders",
+      "id, so CSS can target the item",
+      "ref, to read the DOM node",
+      "name, to label the item"
+     ],
+     "answer": 0,
+     "explanation": "Each list element needs a stable, unique key."
+    },
+    {
+     "id": "web-15",
+     "topic": "Props and State",
+     "type": "error",
+     "question": "What is wrong with this code?",
+     "code": "const [count, setCount] = useState(0);\nfunction add() { count = count + 1; }",
+     "options": [
+      "State must be updated with setCount, not assigned directly",
+      "useState needs two arguments",
+      "count must be declared with var",
+      "Nothing is wrong"
+     ],
+     "answer": 0,
+     "explanation": "Direct assignment will not trigger a re-render. Call setCount(count + 1)."
+    },
+    {
+     "id": "web-16",
+     "topic": "Props and State",
+     "type": "concept",
+     "question": "What happens when a state setter such as setCount is called with a new value?",
+     "code": "",
+     "options": [
+      "The component re-renders",
+      "The page reloads",
+      "The parent updates its props",
+      "Nothing until refresh"
+     ],
+     "answer": 0,
+     "explanation": "A state change schedules a re-render of that component."
+    },
+    {
+     "id": "web-17",
+     "topic": "API Integration",
+     "type": "analysis",
+     "question": "What does res.json() return?",
+     "code": "fetch(url)\n  .then(res => res.json())\n  .then(data => show(data));",
+     "options": [
+      "A Promise that resolves to the parsed data",
+      "The parsed object immediately",
+      "A string",
+      "A DOM node"
+     ],
+     "answer": 0,
+     "explanation": "Reading the body is asynchronous, so json() returns a Promise."
+    },
+    {
+     "id": "web-18",
+     "topic": "API Integration",
+     "type": "error",
+     "question": "A developer wraps fetch in try/catch and expects a 404 to throw. It does not. Why?",
+     "code": "",
+     "options": [
+      "fetch only rejects on network failure; check res.ok for HTTP errors",
+      "fetch swallows all errors",
+      "404 is not an HTTP error",
+      "catch only works with callbacks"
+     ],
+     "answer": 0,
+     "explanation": "HTTP error statuses still resolve. Test res.ok or res.status yourself."
+    },
+    {
+     "id": "web-19",
+     "topic": "Frontend Development",
+     "type": "scenario",
+     "question": "A page loads slowly on mobile because of ten large photos. Which change helps most?",
+     "code": "",
+     "options": [
+      "Compress the images and lazy-load those below the fold",
+      "Add more CSS animations",
+      "Move scripts into the head",
+      "Use bigger fonts"
+     ],
+     "answer": 0,
+     "explanation": "Smaller and deferred images cut the bytes needed for the first view."
+    },
+    {
+     "id": "web-20",
+     "topic": "Frontend Development",
+     "type": "scenario",
+     "question": "You need a clickable control that keyboard and screen-reader users can use. Best choice?",
+     "code": "",
+     "options": [
+      "A <button> element",
+      "A <div> with an onclick handler",
+      "A <span> styled like a button",
+      "An <img> with onclick"
+     ],
+     "answer": 0,
+     "explanation": "A real button is focusable and announced correctly with no extra work."
+    }
+   ]
+  },
+  {
+   "id": "dsa",
+   "name": "Data Structures and Algorithms",
+   "desc": "Find gaps in lists, trees, graphs, sorting and the Big-O reasoning that ties them together.",
+   "docs": [
+    "VisuAlgo visualisations",
+    "https://visualgo.net/"
+   ],
+   "topics": [
+    {
+     "name": "Arrays",
+     "tip": "Know the cost of insert, delete and search at each position.",
+     "tasks": [
+      "Implement insert and delete at a given index",
+      "Solve two-sum with brute force and with a hash map"
+     ]
+    },
+    {
+     "name": "Linked Lists",
+     "tip": "Draw the nodes and pointers before you write code.",
+     "tasks": [
+      "Implement a singly linked list with insert and delete",
+      "Reverse a linked list iteratively"
+     ]
+    },
+    {
+     "name": "Stacks",
+     "tip": "Last in, first out: think undo history and the call stack.",
+     "tasks": [
+      "Implement a stack with an array",
+      "Check balanced brackets with your stack"
+     ]
+    },
+    {
+     "name": "Queues",
+     "tip": "First in, first out: think waiting lines and task schedulers.",
+     "tasks": [
+      "Implement a circular queue",
+      "Simulate a printer queue with enqueue and dequeue"
+     ]
+    },
+    {
+     "name": "Searching Algorithms",
+     "tip": "Binary search needs sorted data and halves the range each step.",
+     "tasks": [
+      "Implement linear and binary search",
+      "Count the comparisons each makes on the same input"
+     ]
+    },
+    {
+     "name": "Sorting Algorithms",
+     "tip": "Compare algorithms by time, space and stability.",
+     "tasks": [
+      "Implement bubble, insertion and merge sort",
+      "Time them on 10,000 random numbers"
+     ]
+    },
+    {
+     "name": "Recursion",
+     "tip": "Every recursive function needs a base case and steady progress toward it.",
+     "tasks": [
+      "Write recursive factorial and power functions",
+      "Draw the call stack for fib(5)"
+     ]
+    },
+    {
+     "name": "Trees",
+     "tip": "Learn the three depth-first traversals and level-order.",
+     "tasks": [
+      "Build a binary tree and print every traversal",
+      "Compute the height of a tree recursively"
+     ]
+    },
+    {
+     "name": "Binary Search Trees",
+     "tip": "Smaller keys go left, larger go right. Balance decides speed.",
+     "tasks": [
+      "Implement insert and search in a BST",
+      "Delete a node that has two children"
+     ]
+    },
+    {
+     "name": "Graphs",
+     "tip": "Use adjacency lists for sparse graphs and matrices for dense ones.",
+     "tasks": [
+      "Represent one graph both ways",
+      "Run BFS and DFS from the same start node"
+     ]
+    },
+    {
+     "name": "Time and Space Complexity",
+     "tip": "Count how often the innermost statement runs as n grows.",
+     "tasks": [
+      "Find the Big-O of 5 code snippets",
+      "Plot n, n log n and n squared to compare their growth"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "dsa-1",
+     "topic": "Arrays",
+     "type": "concept",
+     "question": "Inserting an element at the beginning of an array of n elements takes…",
+     "code": "",
+     "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n²)"
+     ],
+     "answer": 1,
+     "explanation": "Every existing element has to shift one place."
+    },
+    {
+     "id": "dsa-2",
+     "topic": "Arrays",
+     "type": "concept",
+     "question": "Finding the largest value in an unsorted array of n elements takes…",
+     "code": "",
+     "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+     ],
+     "answer": 2,
+     "explanation": "Each element must be checked once."
+    },
+    {
+     "id": "dsa-3",
+     "topic": "Linked Lists",
+     "type": "concept",
+     "question": "Inserting a node at the head of a singly linked list takes…",
+     "code": "",
+     "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n²)"
+     ],
+     "answer": 0,
+     "explanation": "Only the new node and the head pointer change."
+    },
+    {
+     "id": "dsa-4",
+     "topic": "Linked Lists",
+     "type": "concept",
+     "question": "Compared with arrays, a main drawback of a linked list is…",
+     "code": "",
+     "options": [
+      "No O(1) access by index",
+      "A fixed size",
+      "It cannot be traversed",
+      "It needs sorted data"
+     ],
+     "answer": 0,
+     "explanation": "Reaching the k-th node means walking k links."
+    },
+    {
+     "id": "dsa-5",
+     "topic": "Stacks",
+     "type": "output",
+     "question": "What does the last pop() return?",
+     "code": "push(5); push(8);\npop();\npush(2);\npop();\npop();",
+     "options": [
+      "8",
+      "2",
+      "5",
+      "The stack is empty"
+     ],
+     "answer": 2,
+     "explanation": "Stack after pushes: 5, 8. pop gives 8, push 2, pop gives 2, final pop gives 5."
+    },
+    {
+     "id": "dsa-6",
+     "topic": "Stacks",
+     "type": "scenario",
+     "question": "Which structure is the natural choice for checking balanced brackets in an expression?",
+     "code": "",
+     "options": [
+      "Stack",
+      "Queue",
+      "Binary tree",
+      "Hash table"
+     ],
+     "answer": 0,
+     "explanation": "The most recent opening bracket must be matched first, which is last in, first out."
+    },
+    {
+     "id": "dsa-7",
+     "topic": "Queues",
+     "type": "scenario",
+     "question": "A printer handles jobs strictly in the order they arrive. Which structure fits?",
+     "code": "",
+     "options": [
+      "Queue",
+      "Stack",
+      "Binary search tree",
+      "Graph"
+     ],
+     "answer": 0,
+     "explanation": "First in, first out matches arrival order."
+    },
+    {
+     "id": "dsa-8",
+     "topic": "Queues",
+     "type": "output",
+     "question": "What is left in the queue?",
+     "code": "enqueue(4); enqueue(7); enqueue(9);\ndequeue();\ndequeue();",
+     "options": [
+      "9",
+      "4, 7",
+      "7, 9",
+      "It is empty"
+     ],
+     "answer": 0,
+     "explanation": "Dequeue removes 4, then 7, leaving 9."
+    },
+    {
+     "id": "dsa-9",
+     "topic": "Searching Algorithms",
+     "type": "concept",
+     "question": "What must be true about an array before you apply binary search?",
+     "code": "",
+     "options": [
+      "It is sorted",
+      "It has no duplicates",
+      "Its length is a power of two",
+      "It holds only integers"
+     ],
+     "answer": 0,
+     "explanation": "Binary search discards half the range using the order of the data."
+    },
+    {
+     "id": "dsa-10",
+     "topic": "Searching Algorithms",
+     "type": "analysis",
+     "question": "The target is the last element of an unsorted array of n items. How many comparisons does linear search make?",
+     "code": "",
+     "options": [
+      "1",
+      "n",
+      "log n",
+      "n / 2"
+     ],
+     "answer": 1,
+     "explanation": "It checks every element up to and including the last."
+    },
+    {
+     "id": "dsa-11",
+     "topic": "Sorting Algorithms",
+     "type": "concept",
+     "question": "Which algorithm guarantees O(n log n) time even in the worst case?",
+     "code": "",
+     "options": [
+      "Bubble sort",
+      "Insertion sort",
+      "Quick sort with a simple pivot",
+      "Merge sort"
+     ],
+     "answer": 3,
+     "explanation": "Merge sort always splits evenly. Quick sort can degrade to O(n²)."
+    },
+    {
+     "id": "dsa-12",
+     "topic": "Sorting Algorithms",
+     "type": "output",
+     "question": "For the array [4, 3, 2, 1], what is the result after ONE full pass of bubble sort (ascending)?",
+     "code": "",
+     "options": [
+      "[3, 2, 1, 4]",
+      "[1, 2, 3, 4]",
+      "[3, 4, 2, 1]",
+      "[4, 3, 2, 1]"
+     ],
+     "answer": 0,
+     "explanation": "The pass swaps neighbours and carries 4 to the end."
+    },
+    {
+     "id": "dsa-13",
+     "topic": "Recursion",
+     "type": "output",
+     "question": "What does f(4) return?",
+     "code": "int f(int n) {\n    if (n == 0) return 0;\n    return n + f(n - 1);\n}",
+     "options": [
+      "4",
+      "10",
+      "24",
+      "It never ends"
+     ],
+     "answer": 1,
+     "explanation": "4 + 3 + 2 + 1 + 0 = 10."
+    },
+    {
+     "id": "dsa-14",
+     "topic": "Recursion",
+     "type": "error",
+     "question": "What goes wrong with this function?",
+     "code": "int f(int n) {\n    return n * f(n - 1);\n}",
+     "options": [
+      "There is no base case, so it recurses until a stack overflow",
+      "It always returns 0",
+      "Syntax error",
+      "It works for every n"
+     ],
+     "answer": 0,
+     "explanation": "Without a stopping condition the calls never end."
+    },
+    {
+     "id": "dsa-15",
+     "topic": "Trees",
+     "type": "output",
+     "question": "A tree has root 1, left child 2 and right child 3. What is the inorder traversal (left, root, right)?",
+     "code": "",
+     "options": [
+      "1 2 3",
+      "2 1 3",
+      "2 3 1",
+      "3 1 2"
+     ],
+     "answer": 1,
+     "explanation": "Visit the left child, then the root, then the right child."
+    },
+    {
+     "id": "dsa-16",
+     "topic": "Trees",
+     "type": "analysis",
+     "question": "A full binary tree has 7 nodes. How many are leaves?",
+     "code": "",
+     "options": [
+      "3",
+      "4",
+      "5",
+      "2"
+     ],
+     "answer": 1,
+     "explanation": "A full binary tree with n nodes has (n + 1) / 2 leaves."
+    },
+    {
+     "id": "dsa-17",
+     "topic": "Binary Search Trees",
+     "type": "output",
+     "question": "Insert 50, 30, 70, 20, 40 into an empty BST. What is the inorder traversal?",
+     "code": "",
+     "options": [
+      "50 30 70 20 40",
+      "20 30 40 50 70",
+      "20 40 30 70 50",
+      "70 50 40 30 20"
+     ],
+     "answer": 1,
+     "explanation": "Inorder traversal of a BST returns keys in sorted order."
+    },
+    {
+     "id": "dsa-18",
+     "topic": "Binary Search Trees",
+     "type": "scenario",
+     "question": "Keys 1, 2, 3, 4, 5 are inserted in that order into an empty BST. Search time becomes…",
+     "code": "",
+     "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n), because the tree turns into a chain",
+      "O(n log n)"
+     ],
+     "answer": 2,
+     "explanation": "Sorted input gives a skewed tree, so it behaves like a linked list."
+    },
+    {
+     "id": "dsa-19",
+     "topic": "Graphs",
+     "type": "concept",
+     "question": "Which data structure drives breadth-first search?",
+     "code": "",
+     "options": [
+      "Queue",
+      "Stack",
+      "Heap",
+      "A sorted array"
+     ],
+     "answer": 0,
+     "explanation": "BFS visits nodes level by level, which needs first in, first out."
+    },
+    {
+     "id": "dsa-20",
+     "topic": "Graphs",
+     "type": "concept",
+     "question": "An adjacency matrix for a graph with V vertices uses how much space?",
+     "code": "",
+     "options": [
+      "O(V)",
+      "O(V + E)",
+      "O(V²)",
+      "O(E²)"
+     ],
+     "answer": 2,
+     "explanation": "It stores a V by V table."
+    },
+    {
+     "id": "dsa-21",
+     "topic": "Time and Space Complexity",
+     "type": "analysis",
+     "question": "What is the time complexity?",
+     "code": "for (int i = 0; i < n; i++)\n    for (int j = 0; j < n; j++)\n        count++;",
+     "options": [
+      "O(n)",
+      "O(n²)",
+      "O(log n)",
+      "O(2n)"
+     ],
+     "answer": 1,
+     "explanation": "The inner statement runs n times for each of n outer iterations."
+    },
+    {
+     "id": "dsa-22",
+     "topic": "Time and Space Complexity",
+     "type": "analysis",
+     "question": "What is the time complexity?",
+     "code": "for (int i = 1; i < n; i *= 2)\n    count++;",
+     "options": [
+      "O(n)",
+      "O(log n)",
+      "O(n²)",
+      "O(√n)"
+     ],
+     "answer": 1,
+     "explanation": "i doubles every pass, so the loop runs about log₂ n times."
+    }
+   ]
+  }
+ ]
+}
