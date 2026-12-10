@@ -1,877 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LearnMate | Team COGNIFY</title>
-  <style>
-    :root {
-      --navy: #172554;
-      --blue: #4263eb;
-      --purple: #7950f2;
-      --ink: #172033;
-      --muted: #68738a;
-      --bg: #f6f7fc;
-      --line: #e7eaf3;
-      --white: #fff;
-      --green: #15966b;
-      --red: #d9485f;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-    }
-    button, input, select { font: inherit; }
-    button { cursor: pointer; border: 0; }
-    .app { min-height: 100vh; }
-    .topbar {
-      height: 72px;
-      background: #fff;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 5%;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 21px;
-      color: var(--navy);
-    }
-    .logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--blue), var(--purple));
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-size: 20px;
-    }
-    .brand small {
-      display: block;
-      font-size: 10px;
-      letter-spacing: 2px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-    .nav { display: flex; gap: 22px; align-items: center; }
-    .nav button { background: none; color: #536078; font-weight: 600; }
-    .nav button:hover { color: var(--blue); }
-    .btn { padding: 12px 18px; border-radius: 11px; font-weight: 700; transition: .2s; }
-    .primary {
-      color: #fff;
-      background: linear-gradient(110deg, var(--blue), var(--purple));
-      box-shadow: 0 8px 18px #5367e52b;
-    }
-    .primary:hover { transform: translateY(-2px); box-shadow: 0 12px 22px #5367e544; }
-    .secondary { background: #eef1ff; color: var(--blue); }
-    .ghost { background: #fff; border: 1px solid var(--line); color: var(--ink); }
-    .container { max-width: 1160px; margin: auto; padding: 36px 24px; }
-    .hero {
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap: 42px;
-      align-items: center;
-      padding: 62px 0;
-    }
-    .eyebrow {
-      display: inline-flex;
-      gap: 8px;
-      align-items: center;
-      background: #eeefff;
-      color: #5b4bd8;
-      padding: 8px 12px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .5px;
-    }
-    .hero h1 {
-      font-size: clamp(38px, 5vw, 60px);
-      line-height: 1.07;
-      letter-spacing: -2px;
-      margin: 20px 0;
-    }
-    .gradient {
-      background: linear-gradient(100deg, var(--blue), var(--purple));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .lead { font-size: 17px; line-height: 1.7; color: var(--muted); max-width: 570px; }
-    .actions { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
-    .preview {
-      background: linear-gradient(145deg, #e9edff, #f4edff);
-      border-radius: 28px;
-      padding: 22px;
-      min-height: 355px;
-      position: relative;
-      overflow: hidden;
-    }
-    .mock {
-      background: #fff;
-      border: 1px solid #e9eafa;
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 18px 50px #25316c18;
-      max-width: 440px;
-      margin: 16px auto;
-    }
-    .mock-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
-    .pill {
-      font-size: 11px;
-      padding: 6px 9px;
-      background: #e9fbf4;
-      color: var(--green);
-      border-radius: 20px;
-    }
-    .statrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 18px 0; }
-    .stat { background: #f7f8fc; padding: 12px; border-radius: 12px; }
-    .stat b { font-size: 20px; display: block; }
-    .stat span { font-size: 11px; color: var(--muted); }
-    .bars { display: flex; align-items: end; gap: 9px; height: 90px; padding: 10px 5px; }
-    .bars i {
-      flex: 1;
-      border-radius: 7px 7px 2px 2px;
-      background: linear-gradient(var(--purple), var(--blue));
-    }
-    .mockline { height: 8px; background: #edf0f7; border-radius: 10px; margin: 10px 0; }
-    .mockline:after {
-      content: "";
-      display: block;
-      width: 68%;
-      height: 100%;
-      background: #7d6cf2;
-      border-radius: 10px;
-    }
-    .section { padding: 48px 0; }
-    .section h2 { font-size: 32px; letter-spacing: -.8px; margin: 0 0 10px; }
-    .sub { color: var(--muted); line-height: 1.6; }
-    .center { text-align: center; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
-    .card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 17px;
-      padding: 22px;
-      box-shadow: 0 6px 22px #24305b08;
-    }
-    .card h3 { margin: 12px 0 7px; }
-    .card p { color: var(--muted); line-height: 1.55; font-size: 14px; margin: 0; }
-    .feature-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      background: #eef0ff;
-      display: grid;
-      place-items: center;
-      font-size: 21px;
-    }
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 25px; }
-    .stepnum {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: #eef0ff;
-      color: var(--blue);
-      font-weight: 800;
-    }
-    .footer {
-      padding: 28px 5%;
-      background: #111b3d;
-      color: #c8d0eb;
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-      font-size: 13px;
-    }
-    .hidden { display: none !important; }
-    .pagehead {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .pagehead h1 { font-size: 30px; margin: 0 0 5px; }
-    .muted { color: var(--muted); }
-    .domain-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
-    .domain-card { display: flex; gap: 16px; align-items: flex-start; }
-    .domain-card .feature-icon { flex: none; width: 52px; height: 52px; font-size: 25px; }
-    .domain-card h3 { margin: 2px 0 7px; }
-    .domain-card .meta { font-size: 12px; color: var(--muted); margin: 10px 0 14px; }
-    .domain-card button { margin-top: 2px; }
-    .panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
-    .progress { height: 8px; background: #edf0f7; border-radius: 20px; overflow: hidden; }
-    .progress span {
-      display: block;
-      height: 100%;
-      background: linear-gradient(90deg, var(--blue), var(--purple));
-      border-radius: 20px;
-      transition: width .25s;
-    }
-    .qtop {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 15px;
-    }
-    .topic-tag {
-      font-size: 12px;
-      background: #f0edff;
-      color: #6941c6;
-      padding: 6px 10px;
-      border-radius: 20px;
-      font-weight: 700;
-    }
-    .question { font-size: 21px; line-height: 1.45; margin: 24px 0; }
-    .options { display: grid; gap: 11px; }
-    .option {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-      text-align: left;
-      background: #fff;
-      color: var(--ink);
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-    .option:hover { border-color: #8b83ed; background: #fafaff; }
-    .option.selected { border-color: var(--blue); background: #f0f2ff; }
-    .letter {
-      width: 27px;
-      height: 27px;
-      display: grid;
-      place-items: center;
-      border-radius: 8px;
-      background: #f0f2f8;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .qnav { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; }
-    .result-hero { display: grid; grid-template-columns: 190px 1fr; gap: 25px; align-items: center; }
-    .scorecircle {
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: conic-gradient(var(--purple) var(--score), #edf0f7 0);
-      position: relative;
-      margin: auto;
-    }
-    .scorecircle:before { content: ""; position: absolute; inset: 12px; background: #fff; border-radius: 50%; }
-    .scorecircle div { position: relative; text-align: center; }
-    .scorecircle strong { font-size: 35px; display: block; }
-    .topic-row {
-      display: grid;
-      grid-template-columns: 130px 1fr 48px;
-      gap: 12px;
-      align-items: center;
-      margin: 15px 0;
-      font-size: 13px;
-    }
-    .topic-row .progress { height: 9px; }
-    .topic-row b { text-align: right; }
-    .tag { font-size: 11px; font-weight: 800; border-radius: 20px; padding: 5px 8px; }
-    .weak { background: #fff0f1; color: var(--red); }
-    .average { background: #fff7e6; color: #b7791f; }
-    .strong { background: #e8faf2; color: var(--green); }
-    .plan-list { display: grid; gap: 13px; }
-    .plan-item { display: flex; gap: 14px; align-items: flex-start; }
-    .plan-item .feature-icon { flex: none; }
-    .resource { font-size: 13px; color: var(--blue); font-weight: 700; display: inline-block; margin-top: 9px; }
-    .dashboard-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 17px; }
-    .empty { text-align: center; padding: 44px 20px; }
-    .field { display: grid; gap: 7px; margin: 13px 0; }
-    .field label { font-size: 13px; font-weight: 700; }
-    .field input, .field select {
-      padding: 12px 13px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      outline: none;
-      background: #fff;
-    }
-    .field input:focus { border-color: var(--blue); }
-    .auth-wrap { max-width: 460px; margin: 28px auto; }
-    .notice {
-      padding: 12px;
-      border-radius: 10px;
-      background: #fff7e6;
-      color: #8a5b00;
-      font-size: 13px;
-      line-height: 1.5;
-      margin: 14px 0;
-    }
-    .success { background: #e8faf2; color: #147a58; }
-    .small { font-size: 12px; }
-    .link { color: var(--blue); font-weight: 700; cursor: pointer; }
-    .toast {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      background: #172554;
-      color: #fff;
-      padding: 13px 17px;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px #0002;
-      z-index: 20;
-    }
-    @media(max-width: 800px) {
-      .hero { grid-template-columns: 1fr; padding: 35px 0; }
-      .grid { grid-template-columns: repeat(2, 1fr); }
-      .steps { grid-template-columns: repeat(2, 1fr); }
-      .nav { gap: 10px; }
-      .nav button:not(.primary) { display: none; }
-      .dashboard-grid { grid-template-columns: 1fr; }
-    }
-    @media(max-width: 560px) {
-      .topbar { padding: 0 4%; height: 64px; }
-      .brand { font-size: 18px; }
-      .nav .primary { padding: 9px 12px; }
-      .container { padding: 25px 16px; }
-      .grid, .domain-grid { grid-template-columns: 1fr; }
-      .steps { grid-template-columns: 1fr 1fr; }
-      .hero h1 { font-size: 42px; }
-      .preview { padding: 10px; min-height: 300px; }
-      .result-hero { grid-template-columns: 1fr; text-align: center; }
-      .topic-row { grid-template-columns: 95px 1fr 40px; }
-      .pagehead { align-items: flex-start; flex-direction: column; }
-      .panel { padding: 17px; }
-      .question { font-size: 18px; }
-    }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnMate | Team COGNIFY</title>
+<style>
+:root{--navy:#172554;--blue:#4263eb;--purple:#7950f2;--ink:#172033;--muted:#68738a;--bg:#f6f7fc;--line:#e7eaf3;--white:#fff;--green:#15966b;--red:#d9485f}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--navy)}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:#fff;font-size:20px}.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700}.nav{display:flex;gap:22px;align-items:center}.nav button{background:none;color:#536078;font-weight:600}.nav button:hover{color:var(--blue)}.btn{padding:12px 18px;border-radius:11px;font-weight:700;transition:.2s}.primary{color:#fff;background:linear-gradient(110deg,var(--blue),var(--purple));box-shadow:0 8px 18px #5367e52b}.primary:hover{transform:translateY(-2px);box-shadow:0 12px 22px #5367e544}.secondary{background:#eef1ff;color:var(--blue)}.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}.container{max-width:1160px;margin:auto;padding:36px 24px}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center;padding:62px 0}.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#eeefff;color:#5b4bd8;padding:8px 12px;border-radius:30px;font-size:12px;font-weight:800;letter-spacing:.5px}.hero h1{font-size:clamp(38px,5vw,60px);line-height:1.07;letter-spacing:-2px;margin:20px 0}.gradient{background:linear-gradient(100deg,var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:17px;line-height:1.7;color:var(--muted);max-width:570px}.actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}.preview{background:linear-gradient(145deg,#e9edff,#f4edff);border-radius:28px;padding:22px;min-height:355px;position:relative;overflow:hidden}.mock{background:#fff;border:1px solid #e9eafa;border-radius:18px;padding:20px;box-shadow:0 18px 50px #25316c18;max-width:440px;margin:16px auto}.mock-head{display:flex;justify-content:space-between;align-items:center;font-weight:800}.pill{font-size:11px;padding:6px 9px;background:#e9fbf4;color:var(--green);border-radius:20px}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.stat{background:#f7f8fc;padding:12px;border-radius:12px}.stat b{font-size:20px;display:block}.stat span{font-size:11px;color:var(--muted)}.bars{display:flex;align-items:end;gap:9px;height:90px;padding:10px 5px}.bars i{flex:1;border-radius:7px 7px 2px 2px;background:linear-gradient(var(--purple),var(--blue))}.mockline{height:8px;background:#edf0f7;border-radius:10px;margin:10px 0}.mockline:after{content:"";display:block;width:68%;height:100%;background:#7d6cf2;border-radius:10px}.section{padding:48px 0}.section h2{font-size:32px;letter-spacing:-.8px;margin:0 0 10px}.sub{color:var(--muted);line-height:1.6}.center{text-align:center}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 6px 22px #24305b08}.card h3{margin:12px 0 7px}.card p{color:var(--muted);line-height:1.55;font-size:14px;margin:0}.feature-icon{width:44px;height:44px;border-radius:13px;background:#eef0ff;display:grid;place-items:center;font-size:21px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:25px}.stepnum{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#eef0ff;color:var(--blue);font-weight:800}.footer{padding:28px 5%;background:#111b3d;color:#c8d0eb;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:13px}.hidden{display:none!important}.pagehead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.pagehead h1{font-size:30px;margin:0 0 5px}.muted{color:var(--muted)}.domain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}.domain-card{display:flex;gap:16px;align-items:flex-start}.domain-card .feature-icon{flex:none;width:52px;height:52px;font-size:25px}.domain-card h3{margin:2px 0 7px}.domain-card .meta{font-size:12px;color:var(--muted);margin:10px 0 14px}.domain-card button{margin-top:2px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}.progress{height:8px;background:#edf0f7;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:20px;transition:width .25s}.qtop{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:15px}.topic-tag{font-size:12px;background:#f0edff;color:#6941c6;padding:6px 10px;border-radius:20px;font-weight:700}.question{font-size:21px;line-height:1.45;margin:24px 0}.options{display:grid;gap:11px}.option{border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:left;background:#fff;color:var(--ink);display:flex;gap:12px;align-items:center}.option:hover{border-color:#8b83ed;background:#fafaff}.option.selected{border-color:var(--blue);background:#f0f2ff}.letter{width:27px;height:27px;display:grid;place-items:center;border-radius:8px;background:#f0f2f8;font-size:12px;font-weight:800}.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:24px}.result-hero{display:grid;grid-template-columns:190px 1fr;gap:25px;align-items:center}.scorecircle{width:160px;height:160px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--purple) var(--score),#edf0f7 0);position:relative;margin:auto}.scorecircle:before{content:"";position:absolute;inset:12px;background:#fff;border-radius:50%}.scorecircle div{position:relative;text-align:center}.scorecircle strong{font-size:35px;display:block}.topic-row{display:grid;grid-template-columns:130px 1fr 48px;gap:12px;align-items:center;margin:15px 0;font-size:13px}.topic-row .progress{height:9px}.topic-row b{text-align:right}.tag{font-size:11px;font-weight:800;border-radius:20px;padding:5px 8px}.weak{background:#fff0f1;color:var(--red)}.average{background:#fff7e6;color:#b7791f}.strong{background:#e8faf2;color:var(--green)}.plan-list{display:grid;gap:13px}.plan-item{display:flex;gap:14px;align-items:flex-start}.plan-item .feature-icon{flex:none}.resource{font-size:13px;color:var(--blue);font-weight:700;display:inline-block;margin-top:9px}.dashboard-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:17px}.empty{text-align:center;padding:44px 20px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:13px;font-weight:700}.field input,.field select{padding:12px 13px;border:1px solid var(--line);border-radius:10px;outline:none;background:#fff}.field input:focus{border-color:var(--blue)}.auth-wrap{max-width:460px;margin:28px auto}.notice{padding:12px;border-radius:10px;background:#fff7e6;color:#8a5b00;font-size:13px;line-height:1.5;margin:14px 0}.success{background:#e8faf2;color:#147a58}.small{font-size:12px}.link{color:var(--blue);font-weight:700;cursor:pointer}.toast{position:fixed;right:20px;bottom:20px;background:#172554;color:#fff;padding:13px 17px;border-radius:12px;box-shadow:0 10px 30px #0002;z-index:20}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:35px 0}.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.nav{gap:10px}.nav button:not(.primary){display:none}.dashboard-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.topbar{padding:0 4%;height:64px}.brand{font-size:18px}.nav .primary{padding:9px 12px}.container{padding:25px 16px}.grid,.domain-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.hero h1{font-size:42px}.preview{padding:10px;min-height:300px}.result-hero{grid-template-columns:1fr;text-align:center}.topic-row{grid-template-columns:95px 1fr 40px}.pagehead{align-items:flex-start;flex-direction:column}.panel{padding:17px}.question{font-size:18px}}
+</style>
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <div class="logo">✦</div>
-        <div>LearnMate<small>BY TEAM COGNIFY</small></div>
-      </div>
-      <nav class="nav" id="nav">
-        <button onclick="showPage('home')">Home</button>
-        <button onclick="scrollToSection('features')">Features</button>
-        <button onclick="scrollToSection('how')">How it works</button>
-        <button onclick="showPage('login')">Login</button>
-        <button class="btn primary" onclick="showPage('signup')">Sign up</button>
-      </nav>
-      <button class="btn secondary hidden" id="logoutBtn" onclick="logout()">Log out</button>
-    </header>
-
-    <main id="home" class="container">
-      <section class="hero">
-        <div>
-          <span class="eyebrow">✦ SMARTER LEARNING STARTS HERE</span>
-          <h1>Your Learning Journey,<br><span class="gradient">Personalized.</span></h1>
-          <p class="lead">
-            Discover your programming strengths, identify knowledge gaps, and follow a personalized
-            learning path designed just for you.
-          </p>
-          <div class="actions">
-            <button class="btn primary" onclick="showPage('signup')">Get Started&nbsp; →</button>
-            <button class="btn secondary" onclick="scrollToSection('features')">Explore Features</button>
-          </div>
-          <p class="small muted" style="margin-top: 18px">Built for CSE students · Learn at your own pace</p>
-        </div>
-        <div class="preview">
-          <div class="mock">
-            <div class="mock-head"><span>Learning overview</span><span class="pill">● On track</span></div>
-            <div class="statrow">
-              <div class="stat"><b>78%</b><span>Avg. score</span></div>
-              <div class="stat"><b>12</b><span>Topics learned</span></div>
-              <div class="stat"><b>4</b><span>Weak topics</span></div>
-            </div>
-            <b style="font-size: 13px">Weekly progress</b>
-            <div class="bars">
-              <i style="height: 35%"></i><i style="height: 54%"></i><i style="height: 45%"></i>
-              <i style="height: 78%"></i><i style="height: 62%"></i><i style="height: 92%"></i>
-              <i style="height: 75%"></i>
-            </div>
-            <div style="display: flex; justify-content: space-between; font-size: 11px; color: #788198">
-              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span>
-              <span>Fri</span><span>Sat</span><span>Sun</span>
-            </div>
-            <hr style="border: 0; border-top: 1px solid #edf0f7; margin: 18px 0">
-            <b style="font-size: 13px">Your study plan</b>
-            <p class="small muted">Pointers · Arrays · 3 tasks remaining</p>
-            <div class="mockline"></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="how" class="section">
-        <div class="center">
-          <h2>How LearnMate works</h2>
-          <p class="sub">A simple, focused path from assessment to improvement.</p>
-        </div>
-        <div class="steps">
-          <div class="card"><div class="stepnum">1</div><h3>Choose a domain</h3><p>Select C, Java, Web Development or DSA.</p></div>
-          <div class="card"><div class="stepnum">2</div><h3>Take an assessment</h3><p>Answer 10 focused questions at your pace.</p></div>
-          <div class="card"><div class="stepnum">3</div><h3>Discover weak topics</h3><p>Understand your topic-wise strengths and gaps.</p></div>
-          <div class="card"><div class="stepnum">4</div><h3>Learn and retest</h3><p>Follow your study plan and measure improvement.</p></div>
-        </div>
-      </section>
-
-      <section id="features" class="section">
-        <div class="center">
-          <h2>Everything you need to grow</h2>
-          <p class="sub">Personalized tools that turn learning gaps into progress.</p>
-        </div>
-        <div class="grid">
-          <div class="card"><div class="feature-icon">🧠</div><h3>Smart Assessments</h3><p>Short, domain-specific quizzes that check practical understanding.</p></div>
-          <div class="card"><div class="feature-icon">🎯</div><h3>Weak Topic Detection</h3><p>Find the exact concepts that need more attention.</p></div>
-          <div class="card"><div class="feature-icon">🗺️</div><h3>Personalized Study Plans</h3><p>Get a prioritized learning path based on your results.</p></div>
-          <div class="card"><div class="feature-icon">📚</div><h3>Curated Resources</h3><p>Explore trusted documentation and free learning material.</p></div>
-          <div class="card"><div class="feature-icon">📊</div><h3>Performance Analytics</h3><p>Understand your scores and topic-wise performance.</p></div>
-          <div class="card"><div class="feature-icon">🚀</div><h3>Continuous Progress</h3><p>Retest topics and track how your knowledge improves.</p></div>
-        </div>
-      </section>
-
-      <section class="section center">
-        <h2>Meet Team COGNIFY</h2>
-        <p class="sub" style="max-width: 720px; margin: 10px auto">
-          We believe every student learns differently. LearnMate uses focused assessments and
-          personalized practice to help Computer Science students understand what they know, identify
-          what they need to strengthen, and take the next step with confidence.
-        </p>
-        <button class="btn primary" onclick="showPage('signup')">Start your learning journey →</button>
-      </section>
-    </main>
-
-    <main id="signup" class="container hidden">
-      <div class="auth-wrap panel">
-        <span class="eyebrow">JOIN LEARNMATE</span>
-        <h1>Create your account</h1>
-        <p class="muted">Start building stronger programming skills.</p>
-        <div id="signupMsg"></div>
-        <form onsubmit="register(event)">
-          <div class="field"><label>Full name</label><input id="regName" required placeholder="Your full name"></div>
-          <div class="field"><label>Email address</label><input id="regEmail" type="email" required placeholder="you@example.com"></div>
-          <div class="field"><label>Password</label><input id="regPass" type="password" minlength="6" required placeholder="At least 6 characters"></div>
-          <div class="field"><label>Confirm password</label><input id="regConfirm" type="password" required placeholder="Re-enter password"></div>
-          <div class="field"><label>Course / Department</label><input id="regCourse" required placeholder="e.g. B.Tech Computer Science"></div>
-          <button class="btn primary" style="width: 100%; margin-top: 8px">Create account</button>
-        </form>
-        <p class="small muted">Already registered? <span class="link" onclick="showPage('login')">Log in</span></p>
-        <div class="notice">
-          Prototype note: account details are stored only in this browser for demonstration. Do not
-          use a real password.
-        </div>
-      </div>
-    </main>
-
-    <main id="login" class="container hidden">
-      <div class="auth-wrap panel">
-        <span class="eyebrow">WELCOME BACK</span>
-        <h1>Log in to LearnMate</h1>
-        <p class="muted">Continue where your learning journey paused.</p>
-        <div id="loginMsg"></div>
-        <form onsubmit="login(event)">
-          <div class="field"><label>Email address</label><input id="loginEmail" type="email" required placeholder="you@example.com"></div>
-          <div class="field"><label>Password</label><input id="loginPass" type="password" required placeholder="Your password"></div>
-          <button class="btn primary" style="width: 100%">Log in</button>
-        </form>
-        <button class="btn secondary" style="width: 100%; margin-top: 10px" onclick="demoLogin()">Continue with demo account</button>
-        <p class="small muted">New to LearnMate? <span class="link" onclick="showPage('signup')">Create an account</span></p>
-        <div class="notice">Demo login uses a sample learner profile. No real authentication server is connected.</div>
-      </div>
-    </main>
-
-    <main id="dashboard" class="container hidden">
-      <div class="pagehead">
-        <div>
-          <p class="eyebrow">YOUR LEARNING SPACE</p>
-          <h1 id="welcome">Welcome back!</h1>
-          <p class="muted">Small steps today. Stronger skills tomorrow.</p>
-        </div>
-        <button class="btn primary" onclick="showPage('domains')">+ New assessment</button>
-      </div>
-      <div class="grid" style="margin-top: 0">
-        <div class="card"><span class="muted small">Assessments completed</span><h2 id="dashAssess">0</h2><p>Across your programming domains</p></div>
-        <div class="card"><span class="muted small">Latest average score</span><h2 id="dashScore">—</h2><p>Based on your completed assessments</p></div>
-        <div class="card"><span class="muted small">Topics to strengthen</span><h2 id="dashWeak">0</h2><p>Prioritized in your study plan</p></div>
-      </div>
-      <div class="dashboard-grid" style="margin-top: 18px">
-        <div class="panel">
-          <h3>Recent learning activity</h3>
-          <div id="activity" class="muted small">No assessments yet. Start with a programming domain.</div>
-        </div>
-        <div class="panel">
-          <h3>Quick actions</h3>
-          <div class="plan-list">
-            <button class="btn secondary" onclick="showPage('domains')">Choose a domain →</button>
-            <button class="btn ghost" onclick="showPage('plan')">View study plan →</button>
-            <button class="btn ghost" onclick="showPage('history')">Assessment history →</button>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <main id="domains" class="container hidden">
-      <div class="pagehead">
-        <div>
-          <p class="eyebrow">STEP 1 · SELECT YOUR PATH</p>
-          <h1>Choose a programming domain</h1>
-          <p class="muted">Pick one domain to assess your current knowledge.</p>
-        </div>
-        <button class="btn ghost" onclick="showPage('dashboard')">← Dashboard</button>
-      </div>
-      <div class="domain-grid" id="domainGrid"></div>
-    </main>
-
-    <main id="assessment" class="container hidden">
-      <div class="pagehead">
-        <div>
-          <p class="eyebrow" id="assessDomain">ASSESSMENT</p>
-          <h1>Check your understanding</h1>
-          <p class="muted">Choose the best answer for each question.</p>
-        </div>
-        <button class="btn ghost" onclick="showPage('domains')">Exit assessment</button>
-      </div>
-      <div class="panel">
-        <div class="qtop"><b id="qCount">Question 1 of 10</b><span class="topic-tag" id="qTopic">Topic</span></div>
-        <div class="progress"><span id="qProgress" style="width: 10%"></span></div>
-        <h2 class="question" id="qText"></h2>
-        <div class="options" id="options"></div>
-        <div class="qnav">
-          <button class="btn ghost" id="prevBtn" onclick="moveQuestion(-1)">← Previous</button>
-          <button class="btn primary" id="nextBtn" onclick="moveQuestion(1)">Next →</button>
-          <button class="btn primary hidden" id="submitBtn" onclick="submitAssessment()">Submit assessment</button>
-        </div>
-        <p class="small muted" style="margin-top: 18px">Your answers are saved in this session as you move between questions.</p>
-      </div>
-    </main>
-
-    <main id="results" class="container hidden">
-      <div class="pagehead">
-        <div>
-          <p class="eyebrow">ASSESSMENT COMPLETE</p>
-          <h1>Your results are ready</h1>
-          <p class="muted" id="resultSubtitle"></p>
-        </div>
-        <button class="btn primary" onclick="showPage('plan')">View my study plan →</button>
-      </div>
-      <div class="panel result-hero">
-        <div class="scorecircle" id="scoreCircle">
-          <div><strong id="scoreNum">0%</strong><span class="small muted">overall score</span></div>
-        </div>
-        <div>
-          <h2 id="resultTitle">Good effort!</h2>
-          <p class="muted" id="resultFeedback"></p>
-          <div class="statrow">
-            <div class="stat"><b id="correctNum">0</b><span>Correct</span></div>
-            <div class="stat"><b id="incorrectNum">0</b><span>Incorrect</span></div>
-            <div class="stat"><b>10</b><span>Questions</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="dashboard-grid" style="margin-top: 18px">
-        <div class="panel"><h3>Topic-wise performance</h3><div id="topicResults"></div></div>
-        <div class="panel"><h3>Your learning priorities</h3><div id="resultPriorities"></div></div>
-      </div>
-    </main>
-
-    <main id="plan" class="container hidden">
-      <div class="pagehead">
-        <div>
-          <p class="eyebrow">YOUR PERSONALIZED PATH</p>
-          <h1>Study plan</h1>
-          <p class="muted">Focus on the topics where practice will make the biggest difference.</p>
-        </div>
-        <button class="btn ghost" onclick="showPage('dashboard')">← Dashboard</button>
-      </div>
-      <div id="planContent"></div>
-    </main>
-
-    <main id="history" class="container hidden">
-      <div class="pagehead">
-        <div>
-          <p class="eyebrow">YOUR PROGRESS</p>
-          <h1>Assessment history</h1>
-          <p class="muted">Review your previous attempts.</p>
-        </div>
-        <button class="btn primary" onclick="showPage('domains')">Take an assessment</button>
-      </div>
-      <div class="panel" id="historyContent"></div>
-    </main>
-
-    <footer class="footer">
-      <span><b>LearnMate</b> · A personalized learning platform</span>
-      <span>Designed with purpose by Team COGNIFY</span>
-      <span>Prototype · 2026</span>
-    </footer>
-  </div>
-
-  <script>
-    const domains = {
-      "C Programming": {
-        icon: "💻",
-        desc: "Build a strong foundation in procedural programming and memory concepts.",
-        topics: [
-          "Variables and Data Types", "Operators", "Conditional Statements", "Loops",
-          "Arrays", "Strings", "Pointers", "Functions", "Structures and Unions",
-          "File Handling", "Dynamic Memory Allocation"
-        ],
-        questions: [
-          ["Variables and Data Types", "Which format specifier is commonly used to print an integer in C?", ["%c", "%d", "%f", "%s"], 1],
-          ["Operators", "What is the value of 7 % 3 in C?", ["1", "2", "3", "0"], 0],
-          ["Conditional Statements", "Which statement selects one of several execution paths?", ["for", "break", "switch", "continue"], 2],
-          ["Loops", "How many times does for(int i=0;i<4;i++) execute its body?", ["3", "4", "5", "Infinite"], 1],
-          ["Arrays", "What is the index of the first element in a C array?", ["1", "-1", "0", "Depends on size"], 2],
-          ["Strings", "Which character marks the end of a C string?", ["\\n", "\\0", "\\t", "EOF"], 1],
-          ["Pointers", "What does the * operator do when used to dereference a pointer?", ["Gets an address", "Accesses the pointed-to value", "Declares an array", "Frees memory"], 1],
-          ["Functions", "What is a function prototype used for?", ["To call main", "To declare a function's interface", "To allocate memory", "To end a loop"], 1],
-          ["Structures and Unions", "Which keyword defines a structure in C?", ["class", "struct", "record", "uniononly"], 1],
-          ["Dynamic Memory Allocation", "Which function releases dynamically allocated memory?", ["alloc()", "delete()", "free()", "remove()"], 2]
-        ]
-      },
-      "Java Programming": {
-        icon: "☕",
-        desc: "Explore object-oriented programming, Java syntax and core language features.",
-        topics: [
-          "Variables and Data Types", "Classes and Objects", "Constructors", "Inheritance",
-          "Polymorphism", "Abstraction", "Interfaces", "Exception Handling",
-          "Packages", "Collections"
-        ],
-        questions: [
-          ["Variables and Data Types", "Which is not a primitive type in Java?", ["int", "boolean", "String", "char"], 2],
-          ["Classes and Objects", "A class is best described as a:", ["Runtime error", "Blueprint for objects", "Loop structure", "Package"], 1],
-          ["Constructors", "What is true about a Java constructor?", ["It has a return type", "It has the same name as its class", "It must be static", "It is always private"], 1],
-          ["Inheritance", "Which keyword is used for class inheritance in Java?", ["implements", "extends", "inherits", "superclass"], 1],
-          ["Polymorphism", "Method overriding is an example of:", ["Runtime polymorphism", "Compilation only", "Encapsulation", "Garbage collection"], 0],
-          ["Abstraction", "Which type can contain abstract methods and implemented methods?", ["Abstract class", "Primitive type", "Array", "Package"], 0],
-          ["Interfaces", "Which keyword connects a class to an interface?", ["extends", "implements", "interface", "instanceof"], 1],
-          ["Exception Handling", "Which block is used to handle an exception?", ["try", "catch", "throw", "final"], 1],
-          ["Packages", "Which keyword declares a package?", ["import", "using", "package", "module"], 2],
-          ["Collections", "Which Java collection does not allow duplicate elements?", ["List", "Set", "ArrayList", "Vector"], 1]
-        ]
-      },
-      "Web Development": {
-        icon: "🌐",
-        desc: "Create responsive websites using HTML, CSS, JavaScript and React fundamentals.",
-        topics: [
-          "HTML", "CSS", "JavaScript", "DOM Manipulation", "Responsive Web Design",
-          "React Basics", "Components", "Props and State", "API Integration",
-          "Frontend Development"
-        ],
-        questions: [
-          ["HTML", "Which HTML element is used for the main page heading?", ["<head>", "<h1>", "<title>", "<header1>"], 1],
-          ["CSS", "Which property changes text color?", ["font-style", "background", "color", "text-size"], 2],
-          ["JavaScript", "Which keyword declares a block-scoped variable that can be reassigned?", ["const", "let", "static", "define"], 1],
-          ["DOM Manipulation", "Which method selects an element by its ID?", ["getElementById()", "queryClass()", "selectId()", "getNode()"], 0],
-          ["Responsive Web Design", "Which CSS feature is commonly used for responsive breakpoints?", ["@media", "@font-face", "@keyframes", "@import"], 0],
-          ["React Basics", "What is JSX?", ["A database", "A syntax extension for JavaScript", "A CSS framework", "A browser"], 1],
-          ["Components", "React components are commonly written as:", ["Reusable UI units", "SQL tables", "HTTP headers", "CSS selectors"], 0],
-          ["Props and State", "Props are primarily used to:", ["Pass data to components", "Style a database", "Start a server", "Compile CSS"], 0],
-          ["API Integration", "Which HTTP method is commonly used to retrieve data?", ["POST", "DELETE", "GET", "PATCH"], 2],
-          ["Frontend Development", "What does frontend development primarily build?", ["User-facing interface", "Database engine", "Operating system", "Network cable"], 0]
-        ]
-      },
-      "Data Structures and Algorithms": {
-        icon: "🧩",
-        desc: "Understand data organization, algorithmic thinking and problem-solving techniques.",
-        topics: [
-          "Arrays", "Linked Lists", "Stacks", "Queues", "Searching Algorithms",
-          "Sorting Algorithms", "Recursion", "Trees", "Binary Search Trees",
-          "Graphs", "Time and Space Complexity"
-        ],
-        questions: [
-          ["Arrays", "Array elements are typically stored in:", ["Random disk sectors", "Contiguous memory locations", "A linked chain only", "CPU registers only"], 1],
-          ["Linked Lists", "A singly linked list node usually stores:", ["Data and next pointer", "Only an index", "Two stacks", "A hash function"], 0],
-          ["Stacks", "Which principle does a stack follow?", ["FIFO", "LIFO", "Random order", "Priority order"], 1],
-          ["Queues", "Which principle does a standard queue follow?", ["LIFO", "FIFO", "Sorted order", "Depth-first"], 1],
-          ["Searching Algorithms", "Binary search requires the input to be:", ["Sorted", "Reversed", "Unique only", "A linked list"], 0],
-          ["Sorting Algorithms", "Which algorithm repeatedly swaps adjacent out-of-order elements?", ["Merge sort", "Bubble sort", "Binary search", "DFS"], 1],
-          ["Recursion", "A recursive function should have a:", ["Base case", "Global variable only", "Queue", "Pointer only"], 0],
-          ["Trees", "A node with no children is called a:", ["Root", "Parent", "Leaf", "Sibling"], 2],
-          ["Binary Search Trees", "In a BST, values in the left subtree are generally:", ["Greater than root", "Less than root", "Always equal", "Unrelated"], 1],
-          ["Time and Space Complexity", "Big-O notation describes:", ["Exact runtime in seconds", "Growth of resource use with input size", "Only memory addresses", "Compiler version"], 1]
-        ]
-      }
-    };
-
-    let user = null, currentDomain = "", qIndex = 0, answers = [], lastResult = null;
-    const $ = id => document.getElementById(id);
-
-    function showPage(id) {
-      document.querySelectorAll("main").forEach(x => x.classList.add("hidden"));
-      $(id).classList.remove("hidden");
-      $("nav").classList.toggle("hidden", !!user);
-      $("logoutBtn").classList.toggle("hidden", !user);
-      if (id === "dashboard") renderDashboard();
-      if (id === "plan") renderPlan();
-      if (id === "history") renderHistory();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function scrollToSection(id) {
-      $("home").classList.remove("hidden");
-      document.querySelectorAll("main").forEach(x => { if (x.id !== "home") x.classList.add("hidden"); });
-      setTimeout(() => $(id).scrollIntoView({ behavior: "smooth" }), 50);
-    }
-
-    function getUsers() { return JSON.parse(localStorage.getItem("lm_users") || "[]"); }
-
-    function register(e) {
-      e.preventDefault();
-      let name = $("regName").value.trim(),
-        email = $("regEmail").value.trim().toLowerCase(),
-        pass = $("regPass").value,
-        confirm = $("regConfirm").value,
-        course = $("regCourse").value.trim();
-      if (pass !== confirm) {
-        $("signupMsg").innerHTML = '<div class="notice">Passwords do not match.</div>';
-        return;
-      }
-      let users = getUsers();
-      if (users.some(u => u.email === email)) {
-        $("signupMsg").innerHTML = '<div class="notice">An account with this email already exists.</div>';
-        return;
-      }
-      user = { name, email, pass, course, history: [] };
-      users.push(user);
-      localStorage.setItem("lm_users", JSON.stringify(users));
-      saveUser();
-      showPage("dashboard");
-    }
-
-    function saveUser() {
-      if (!user) return;
-      localStorage.setItem("lm_current", JSON.stringify(user));
-      let users = getUsers();
-      let i = users.findIndex(u => u.email === user.email);
-      if (i >= 0) {
-        users[i] = user;
-        localStorage.setItem("lm_users", JSON.stringify(users));
-      }
-    }
-
-    function login(e) {
-      e.preventDefault();
-      let email = $("loginEmail").value.trim().toLowerCase(), pass = $("loginPass").value;
-      let u = getUsers().find(x => x.email === email && x.pass === pass);
-      if (!u) {
-        $("loginMsg").innerHTML = '<div class="notice">Email or password is incorrect. Try the demo login if you are evaluating the prototype.</div>';
-        return;
-      }
-      user = u;
-      localStorage.setItem("lm_current", JSON.stringify(user));
-      showPage("dashboard");
-    }
-
-    function demoLogin() {
-      user = { name: "Alex Morgan", email: "demo@learnmate.test", course: "B.Tech Computer Science", history: [] };
-      localStorage.setItem("lm_current", JSON.stringify(user));
-      showPage("dashboard");
-    }
-
-    function logout() { saveUser(); user = null; localStorage.removeItem("lm_current"); showPage("home"); }
-
-    function renderDashboard() {
-      if (!user) return;
-      $("welcome").textContent = "Welcome, " + user.name.split(" ")[0] + "!";
-      let h = user.history || [];
-      $("dashAssess").textContent = h.length;
-      $("dashScore").textContent = h.length ? h[h.length - 1].score + "%" : "—";
-      let weak = h.length ? h[h.length - 1].weak.length : 0;
-      $("dashWeak").textContent = weak;
-      $("activity").innerHTML = h.length
-        ? h.slice(-4).reverse().map(x => `<p>✓ <b>${x.domain}</b> · ${x.score}% <span class="muted">· ${x.date}</span></p>`).join("")
-        : "No assessments yet. Start with a programming domain.";
-    }
-
-    function renderDomains() {
-      $("domainGrid").innerHTML = Object.entries(domains).map(([name, d]) =>
-        `<div class="card domain-card"><div class="feature-icon">${d.icon}</div><div><h3>${name}</h3><p>${d.desc}</p><div class="meta">${d.topics.length} topics · 10 questions</div><button class="btn primary" onclick="startAssessment('${name}')">Start assessment →</button></div></div>`
-      ).join("");
-    }
-
-    function startAssessment(name) {
-      currentDomain = name;
-      qIndex = 0;
-      answers = Array(10).fill(null);
-      $("assessDomain").textContent = name.toUpperCase();
-      renderQuestion();
-      showPage("assessment");
-    }
-
-    function renderQuestion() {
-      let q = domains[currentDomain].questions[qIndex];
-      $("qCount").textContent = `Question ${qIndex + 1} of 10`;
-      $("qTopic").textContent = q[0];
-      $("qProgress").style.width = ((qIndex + 1) * 10) + "%";
-      $("qText").textContent = q[1];
-      $("options").innerHTML = q[2].map((op, i) =>
-        `<button class="option ${answers[qIndex] === i ? "selected" : ""}" onclick="selectAnswer(${i})"><span class="letter">${"ABCD"[i]}</span>${escapeHtml(op)}</button>`
-      ).join("");
-      $("prevBtn").disabled = qIndex === 0;
-      $("prevBtn").style.opacity = qIndex === 0 ? ".45" : "1";
-      $("nextBtn").classList.toggle("hidden", qIndex === 9);
-      $("submitBtn").classList.toggle("hidden", qIndex !== 9);
-    }
-
-    function escapeHtml(s) {
-      return String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-    }
-
-    function selectAnswer(i) { answers[qIndex] = i; renderQuestion(); }
-
-    function moveQuestion(dir) { qIndex = Math.max(0, Math.min(9, qIndex + dir)); renderQuestion(); }
-
-    function submitAssessment() {
-      let unanswered = answers.filter(x => x === null).length;
-      if (unanswered) {
-        toast(`Please answer all questions. ${unanswered} remaining.`);
-        return;
-      }
-      let qs = domains[currentDomain].questions, topicMap = {};
-      qs.forEach((q, i) => {
-        let t = q[0];
-        topicMap[t] = { correct: answers[i] === q[3], score: answers[i] === q[3] ? 100 : 0 };
-      });
-      let correct = qs.filter((q, i) => answers[i] === q[3]).length,
-        score = correct * 10,
-        weak = Object.entries(topicMap).filter(([t, v]) => v.score < 60).map(([t]) => t),
-        result = { domain: currentDomain, score, correct, weak, topics: topicMap, date: new Date().toLocaleDateString() };
-      lastResult = result;
-      user.history = user.history || [];
-      user.history.push(result);
-      saveUser();
-      renderResults(result);
-      showPage("results");
-    }
-
-    function renderResults(r) {
-      $("resultSubtitle").textContent = r.domain + " · " + r.date;
-      $("scoreNum").textContent = r.score + "%";
-      $("scoreCircle").style.setProperty("--score", r.score * 3.6 + "deg");
-      $("correctNum").textContent = r.correct;
-      $("incorrectNum").textContent = 10 - r.correct;
-      $("resultTitle").textContent = r.score >= 80
-        ? "Excellent progress!"
-        : r.score >= 60
-        ? "Good effort — keep practicing!"
-        : "A great starting point for growth.";
-      $("resultFeedback").textContent = r.score >= 80
-        ? "You have a strong grasp of this assessment. Review any missed questions to keep your skills sharp."
-        : "Your results highlight topics where focused practice can make a difference. Your study plan is ready below.";
-      $("topicResults").innerHTML = Object.entries(r.topics).map(([t, v]) =>
-        `<div class="topic-row"><span>${t}</span><div class="progress"><span style="width:${v.score}%;background:${v.score < 60 ? '#e56b7b' : v.score < 80 ? '#e6ad49' : '#20a47b'}"></span></div><b>${v.score}%</b></div>`
-      ).join("");
-      $("resultPriorities").innerHTML = r.we
+<div class="app">
+<header class="topbar"><div class="brand"><div class="logo">✦</div><div>LearnMate<small>BY TEAM COGNIFY</small></div></div><nav class="nav" id="nav"><button onclick="showPage('home')">Home</button><button onclick="scrollToSection('features')">Features</button><button onclick="scrollToSection('how')">How it works</button><button onclick="showPage('login')">Login</button><button class="btn primary" onclick="showPage('signup')">Sign up</button></nav><button class="btn secondary hidden" id="logoutBtn" onclick="logout()">Log out</button></header>
+<main id="home" class="container">
+<section class="hero"><div><span class="eyebrow">✦ SMARTER LEARNING STARTS HERE</span><h1>Your Learning Journey,<br><span class="gradient">Personalized.</span></h1><p class="lead">Discover your programming strengths, identify knowledge gaps, and follow a personalized learning path designed just for you.</p><div class="actions"><button class="btn primary" onclick="showPage('signup')">Get Started&nbsp; →</button><button class="btn secondary" onclick="scrollToSection('features')">Explore Features</button></div><p class="small muted" style="margin-top:18px">Built for CSE students · Learn at your own pace</p></div><div class="preview"><div class="mock"><div class="mock-head"><span>Learning overview</span><span class="pill">● On track</span></div><div class="statrow"><div class="stat"><b>78%</b><span>Avg. score</span></div><div class="stat"><b>12</b><span>Topics learned</span></div><div class="stat"><b>4</b><span>Weak topics</span></div></div><b style="font-size:13px">Weekly progress</b><div class="bars"><i style="height:35%"></i><i style="height:54%"></i><i style="height:45%"></i><i style="height:78%"></i><i style="height:62%"></i><i style="height:92%"></i><i style="height:75%"></i></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#788198"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><hr style="border:0;border-top:1px solid #edf0f7;margin:18px 0"><b style="font-size:13px">Your study plan</b><p class="small muted">Pointers · Arrays · 3 tasks remaining</p><div class="mockline"></div></div></div></section>
+<section id="how" class="section"><div class="center"><h2>How LearnMate works</h2><p class="sub">A simple, focused path from assessment to improvement.</p></div><div class="steps"><div class="card"><div class="stepnum">1</div><h3>Choose a domain</h3><p>Select C, Java, Web Development or DSA.</p></div><div class="card"><div class="stepnum">2</div><h3>Take an assessment</h3><p>Answer 10 focused questions at your pace.</p></div><div class="card"><div class="stepnum">3</div><h3>Discover weak topics</h3><p>Understand your topic-wise strengths and gaps.</p></div><div class="card"><div class="stepnum">4</div><h3>Learn and retest</h3><p>Follow your study plan and measure improvement.</p></div></div></section>
+<section id="features" class="section"><div class="center"><h2>Everything you need to grow</h2><p class="sub">Personalized tools that turn learning gaps into progress.</p></div><div class="grid"><div class="card"><div class="feature-icon">🧠</div><h3>Smart Assessments</h3><p>Short, domain-specific quizzes that check practical understanding.</p></div><div class="card"><div class="feature-icon">🎯</div><h3>Weak Topic Detection</h3><p>Find the exact concepts that need more attention.</p></div><div class="card"><div class="feature-icon">🗺️</div><h3>Personalized Study Plans</h3><p>Get a prioritized learning path based on your results.</p></div><div class="card"><div class="feature-icon">📚</div><h3>Curated Resources</h3><p>Explore trusted documentation and free learning material.</p></div><div class="card"><div class="feature-icon">📊</div><h3>Performance Analytics</h3><p>Understand your scores and topic-wise performance.</p></div><div class="card"><div class="feature-icon">🚀</div><h3>Continuous Progress</h3><p>Retest topics and track how your knowledge improves.</p></div></div></section>
+<section class="section center"><h2>Meet Team COGNIFY</h2><p class="sub" style="max-width:720px;margin:10px auto">We believe every student learns differently. LearnMate uses focused assessments and personalized practice to help Computer Science students understand what they know, identify what they need to strengthen, and take the next step with confidence.</p><button class="btn primary" onclick="showPage('signup')">Start your learning journey →</button></section>
+</main>
+<main id="signup" class="container hidden"><div class="auth-wrap panel"><span class="eyebrow">JOIN LEARNMATE</span><h1>Create your account</h1><p class="muted">Start building stronger programming skills.</p><div id="signupMsg"></div><form onsubmit="register(event)"><div class="field"><label>Full name</label><input id="regName" required placeholder="Your full name"></div><div class="field"><label>Email address</label><input id="regEmail" type="email" required placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="regPass" type="password" minlength="6" required placeholder="At least 6 characters"></div><div class="field"><label>Confirm password</label><input id="regConfirm" type="password" required placeholder="Re-enter password"></div><div class="field"><label>Course / Department</label><input id="regCourse" required placeholder="e.g. B.Tech Computer Science"></div><button class="btn primary" style="width:100%;margin-top:8px">Create account</button></form><p class="small muted">Already registered? <span class="link" onclick="showPage('login')">Log in</span></p><div class="notice">Prototype note: account details are stored only in this browser for demonstration. Do not use a real password.</div></div></main>
+<main id="login" class="container hidden"><div class="auth-wrap panel"><span class="eyebrow">WELCOME BACK</span><h1>Log in to LearnMate</h1><p class="muted">Continue where your learning journey paused.</p><div id="loginMsg"></div><form onsubmit="login(event)"><div class="field"><label>Email address</label><input id="loginEmail" type="email" required placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="loginPass" type="password" required placeholder="Your password"></div><button class="btn primary" style="width:100%">Log in</button></form><button class="btn secondary" style="width:100%;margin-top:10px" onclick="demoLogin()">Continue with demo account</button><p class="small muted">New to LearnMate? <span class="link" onclick="showPage('signup')">Create an account</span></p><div class="notice">Demo login uses a sample learner profile. No real authentication server is connected.</div></div></main>
+<main id="dashboard" class="container hidden"><div class="pagehead"><div><p class="eyebrow">YOUR LEARNING SPACE</p><h1 id="welcome">Welcome back!</h1><p class="muted">Small steps today. Stronger skills tomorrow.</p></div><button class="btn primary" onclick="showPage('domains')">+ New assessment</button></div><div class="grid" style="margin-top:0"><div class="card"><span class="muted small">Assessments completed</span><h2 id="dashAssess">0</h2><p>Across your programming domains</p></div><div class="card"><span class="muted small">Latest average score</span><h2 id="dashScore">—</h2><p>Based on your completed assessments</p></div><div class="card"><span class="muted small">Topics to strengthen</span><h2 id="dashWeak">0</h2><p>Prioritized in your study plan</p></div></div><div class="dashboard-grid" style="margin-top:18px"><div class="panel"><h3>Recent learning activity</h3><div id="activity" class="muted small">No assessments yet. Start with a programming domain.</div></div><div class="panel"><h3>Quick actions</h3><div class="plan-list"><button class="btn secondary" onclick="showPage('domains')">Choose a domain →</button><button class="btn ghost" onclick="showPage('plan')">View study plan →</button><button class="btn ghost" onclick="showPage('history')">Assessment history →</button></div></div></div></main>
+<main id="domains" class="container hidden"><div class="pagehead"><div><p class="eyebrow">STEP 1 · SELECT YOUR PATH</p><h1>Choose a programming domain</h1><p class="muted">Pick one domain to assess your current knowledge.</p></div><button class="btn ghost" onclick="showPage('dashboard')">← Dashboard</button></div><div class="domain-grid" id="domainGrid"></div></main>
+<main id="assessment" class="container hidden"><div class="pagehead"><div><p class="eyebrow" id="assessDomain">ASSESSMENT</p><h1>Check your understanding</h1><p class="muted">Choose the best answer for each question.</p></div><button class="btn ghost" onclick="showPage('domains')">Exit assessment</button></div><div class="panel"><div class="qtop"><b id="qCount">Question 1 of 10</b><span class="topic-tag" id="qTopic">Topic</span></div><div class="progress"><span id="qProgress" style="width:10%"></span></div><h2 class="question" id="qText"></h2><div class="options" id="options"></div><div class="qnav"><button class="btn ghost" id="prevBtn" onclick="moveQuestion(-1)">← Previous</button><button class="btn primary" id="nextBtn" onclick="moveQuestion(1)">Next →</button><button class="btn primary hidden" id="submitBtn" onclick="submitAssessment()">Submit assessment</button></div><p class="small muted" style="margin-top:18px">Your answers are saved in this session as you move between questions.</p></div></main>
+<main id="results" class="container hidden"><div class="pagehead"><div><p class="eyebrow">ASSESSMENT COMPLETE</p><h1>Your results are ready</h1><p class="muted" id="resultSubtitle"></p></div><button class="btn primary" onclick="showPage('plan')">View my study plan →</button></div><div class="panel result-hero"><div class="scorecircle" id="scoreCircle"><div><strong id="scoreNum">0%</strong><span class="small muted">overall score</span></div></div><div><h2 id="resultTitle">Good effort!</h2><p class="muted" id="resultFeedback"></p><div class="statrow"><div class="stat"><b id="correctNum">0</b><span>Correct</span></div><div class="stat"><b id="incorrectNum">0</b><span>Incorrect</span></div><div class="stat"><b>10</b><span>Questions</span></div></div></div></div><div class="dashboard-grid" style="margin-top:18px"><div class="panel"><h3>Topic-wise performance</h3><div id="topicResults"></div></div><div class="panel"><h3>Your learning priorities</h3><div id="resultPriorities"></div></div></div></main>
+<main id="plan" class="container hidden"><div class="pagehead"><div><p class="eyebrow">YOUR PERSONALIZED PATH</p><h1>Study plan</h1><p class="muted">Focus on the topics where practice will make the biggest difference.</p></div><button class="btn ghost" onclick="showPage('dashboard')">← Dashboard</button></div><div id="planContent"></div></main>
+<main id="history" class="container hidden"><div class="pagehead"><div><p class="eyebrow">YOUR PROGRESS</p><h1>Assessment history</h1><p class="muted">Review your previous attempts.</p></div><button class="btn primary" onclick="showPage('domains')">Take an assessment</button></div><div class="panel" id="historyContent"></div></main>
+<footer class="footer"><span><b>LearnMate</b> · A personalized learning platform</span><span>Designed with purpose by Team COGNIFY</span><span>Prototype · 2026</span></footer>
+</div>
+<script>
+const domains={
+"C Programming":{icon:"💻",desc:"Build a strong foundation in procedural programming and memory concepts.",topics:["Variables and Data Types","Operators","Conditional Statements","Loops","Arrays","Strings","Pointers","Functions","Structures and Unions","File Handling","Dynamic Memory Allocation"],questions:[
+["Variables and Data Types","Which format specifier is commonly used to print an integer in C?",["%c","%d","%f","%s"],1],
+["Operators","What is the value of 7 % 3 in C?",["1","2","3","0"],0],
+["Conditional Statements","Which statement selects one of several execution paths?",["for","break","switch","continue"],2],
+["Loops","How many times does for(int i=0;i<4;i++) execute its body?",["3","4","5","Infinite"],1],
+["Arrays","What is the index of the first element in a C array?",["1","-1","0","Depends on size"],2],
+["Strings","Which character marks the end of a C string?",["\\n","\\0","\\t","EOF"],1],
+["Pointers","What does the * operator do when used to dereference a pointer?",["Gets an address","Accesses the pointed-to value","Declares an array","Frees memory"],1],
+["Functions","What is a function prototype used for?",["To call main","To declare a function's interface","To allocate memory","To end a loop"],1],
+["Structures and Unions","Which keyword defines a structure in C?",["class","struct","record","uniononly"],1],
+["Dynamic Memory Allocation","Which function releases dynamically allocated memory?",["alloc()","delete()","free()","remove()"],2]]},
+"Java Programming":{icon:"☕",desc:"Explore object-oriented programming, Java syntax and core language features.",topics:["Variables and Data Types","Classes and Objects","Constructors","Inheritance","Polymorphism","Abstraction","Interfaces","Exception Handling","Packages","Collections"],questions:[
+["Variables and Data Types","Which is not a primitive type in Java?",["int","boolean","String","char"],2],
+["Classes and Objects","A class is best described as a:",["Runtime error","Blueprint for objects","Loop structure","Package"],1],
+["Constructors","What is true about a Java constructor?",["It has a return type","It has the same name as its class","It must be static","It is always private"],1],
+["Inheritance","Which keyword is used for class inheritance in Java?",["implements","extends","inherits","superclass"],1],
+["Polymorphism","Method overriding is an example of:",["Runtime polymorphism","Compilation only","Encapsulation","Garbage collection"],0],
+["Abstraction","Which type can contain abstract methods and implemented methods?",["Abstract class","Primitive type","Array","Package"],0],
+["Interfaces","Which keyword connects a class to an interface?",["extends","implements","interface","instanceof"],1],
+["Exception Handling","Which block is used to handle an exception?",["try","catch","throw","final"],1],
+["Packages","Which keyword declares a package?",["import","using","package","module"],2],
+["Collections","Which Java collection does not allow duplicate elements?",["List","Set","ArrayList","Vector"],1]]},
+"Web Development":{icon:"🌐",desc:"Create responsive websites using HTML, CSS, JavaScript and React fundamentals.",topics:["HTML","CSS","JavaScript","DOM Manipulation","Responsive Web Design","React Basics","Components","Props and State","API Integration","Frontend Development"],questions:[
+["HTML","Which HTML element is used for the main page heading?",["<head>","<h1>","<title>","<header1>"],1],
+["CSS","Which property changes text color?",["font-style","background","color","text-size"],2],
+["JavaScript","Which keyword declares a block-scoped variable that can be reassigned?",["const","let","static","define"],1],
+["DOM Manipulation","Which method selects an element by its ID?",["getElementById()","queryClass()","selectId()","getNode()"],0],
+["Responsive Web Design","Which CSS feature is commonly used for responsive breakpoints?",["@media","@font-face","@keyframes","@import"],0],
+["React Basics","What is JSX?",["A database","A syntax extension for JavaScript","A CSS framework","A browser"],1],
+["Components","React components are commonly written as:",["Reusable UI units","SQL tables","HTTP headers","CSS selectors"],0],
+["Props and State","Props are primarily used to:",["Pass data to components","Style a database","Start a server","Compile CSS"],0],
+["API Integration","Which HTTP method is commonly used to retrieve data?",["POST","DELETE","GET","PATCH"],2],
+["Frontend Development","What does frontend development primarily build?",["User-facing interface","Database engine","Operating system","Network cable"],0]]},
+"Data Structures and Algorithms":{icon:"🧩",desc:"Understand data organization, algorithmic thinking and problem-solving techniques.",topics:["Arrays","Linked Lists","Stacks","Queues","Searching Algorithms","Sorting Algorithms","Recursion","Trees","Binary Search Trees","Graphs","Time and Space Complexity"],questions:[
+["Arrays","Array elements are typically stored in:",["Random disk sectors","Contiguous memory locations","A linked chain only","CPU registers only"],1],
+["Linked Lists","A singly linked list node usually stores:",["Data and next pointer","Only an index","Two stacks","A hash function"],0],
+["Stacks","Which principle does a stack follow?",["FIFO","LIFO","Random order","Priority order"],1],
+["Queues","Which principle does a standard queue follow?",["LIFO","FIFO","Sorted order","Depth-first"],1],
+["Searching Algorithms","Binary search requires the input to be:",["Sorted","Reversed","Unique only","A linked list"],0],
+["Sorting Algorithms","Which algorithm repeatedly swaps adjacent out-of-order elements?",["Merge sort","Bubble sort","Binary search","DFS"],1],
+["Recursion","A recursive function should have a:",["Base case","Global variable only","Queue","Pointer only"],0],
+["Trees","A node with no children is called a:",["Root","Parent","Leaf","Sibling"],2],
+["Binary Search Trees","In a BST, values in the left subtree are generally:",["Greater than root","Less than root","Always equal","Unrelated"],1],
+["Time and Space Complexity","Big-O notation describes:",["Exact runtime in seconds","Growth of resource use with input size","Only memory addresses","Compiler version"],1]]}
+};
+let user=null,currentDomain="",qIndex=0,answers=[],lastResult=null;
+const $=id=>document.getElementById(id);
+function showPage(id){document.querySelectorAll("main").forEach(x=>x.classList.add("hidden"));$(id).classList.remove("hidden");$("nav").classList.toggle("hidden",!!user);$("logoutBtn").classList.toggle("hidden",!user);if(id==="dashboard")renderDashboard();if(id==="plan")renderPlan();if(id==="history")renderHistory();window.scrollTo({top:0,behavior:"smooth"})}
+function scrollToSection(id){$("home").classList.remove("hidden");document.querySelectorAll("main").forEach(x=>{if(x.id!=="home")x.classList.add("hidden")});setTimeout(()=>$ (id).scrollIntoView({behavior:"smooth"}),50)}
+function getUsers(){return JSON.parse(localStorage.getItem("lm_users")||"[]")}
+function register(e){e.preventDefault();let name=$("regName").value.trim(),email=$("regEmail").value.trim().toLowerCase(),pass=$("regPass").value,confirm=$("regConfirm").value,course=$("regCourse").value.trim();if(pass!==confirm){$("signupMsg").innerHTML='<div class="notice">Passwords do not match.</div>';return}let users=getUsers();if(users.some(u=>u.email===email)){$("signupMsg").innerHTML='<div class="notice">An account with this email already exists.</div>';return}user={name,email,pass,course,history:[]};users.push(user);localStorage.setItem("lm_users",JSON.stringify(users));saveUser();showPage("dashboard")}
+function saveUser(){if(!user)return;localStorage.setItem("lm_current",JSON.stringify(user));let users=getUsers();let i=users.findIndex(u=>u.email===user.email);if(i>=0){users[i]=user;localStorage.setItem("lm_users",JSON.stringify(users))}}
+function login(e){e.preventDefault();let email=$("loginEmail").value.trim().toLowerCase(),pass=$("loginPass").value;let u=getUsers().find(x=>x.email===email&&x.pass===pass);if(!u){$("loginMsg").innerHTML='<div class="notice">Email or password is incorrect. Try the demo login if you are evaluating the prototype.</div>';return}user=u;localStorage.setItem("lm_current",JSON.stringify(user));showPage("dashboard")}
+function demoLogin(){user={name:"Alex Morgan",email:"demo@learnmate.test",course:"B.Tech Computer Science",history:[]};localStorage.setItem("lm_current",JSON.stringify(user));showPage("dashboard")}
+function logout(){saveUser();user=null;localStorage.removeItem("lm_current");showPage("home")}
+function renderDashboard(){if(!user)return;$("welcome").textContent="Welcome, "+user.name.split(" ")[0]+"!";let h=user.history||[];$("dashAssess").textContent=h.length;$("dashScore").textContent=h.length?h[h.length-1].score+"%":"—";let weak=h.length?h[h.length-1].weak.length:0;$("dashWeak").textContent=weak;$("activity").innerHTML=h.length?h.slice(-4).reverse().map(x=>`<p>✓ <b>${x.domain}</b> · ${x.score}% <span class="muted">· ${x.date}</span></p>`).join(""):"No assessments yet. Start with a programming domain."}
+function renderDomains(){$("domainGrid").innerHTML=Object.entries(domains).map(([name,d])=>`<div class="card domain-card"><div class="feature-icon">${d.icon}</div><div><h3>${name}</h3><p>${d.desc}</p><div class="meta">${d.topics.length} topics · 10 questions</div><button class="btn primary" onclick="startAssessment('${name}')">Start assessment →</button></div></div>`).join("")}
+function startAssessment(name){currentDomain=name;qIndex=0;answers=Array(10).fill(null);$("assessDomain").textContent=name.toUpperCase();renderQuestion();showPage("assessment")}
+function renderQuestion(){let q=domains[currentDomain].questions[qIndex];$("qCount").textContent=`Question ${qIndex+1} of 10`;$("qTopic").textContent=q[0];$("qProgress").style.width=((qIndex+1)*10)+"%";$("qText").textContent=q[1];$("options").innerHTML=q[2].map((op,i)=>`<button class="option ${answers[qIndex]===i?"selected":""}" onclick="selectAnswer(${i})"><span class="letter">${"ABCD"[i]}</span>${escapeHtml(op)}</button>`).join("");$("prevBtn").disabled=qIndex===0;$("prevBtn").style.opacity=qIndex===0?".45":"1";$("nextBtn").classList.toggle("hidden",qIndex===9);$("submitBtn").classList.toggle("hidden",qIndex!==9)}
+function escapeHtml(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
+function selectAnswer(i){answers[qIndex]=i;renderQuestion()}
+function moveQuestion(dir){qIndex=Math.max(0,Math.min(9,qIndex+dir));renderQuestion()}
+function submitAssessment(){let unanswered=answers.filter(x=>x===null).length;if(unanswered){toast(`Please answer all questions. ${unanswered} remaining.`);return}let qs=domains[currentDomain].questions,topicMap={};qs.forEach((q,i)=>{let t=q[0];topicMap[t]={correct:answers[i]===q[3],score:answers[i]===q[3]?100:0}});let correct=qs.filter((q,i)=>answers[i]===q[3]).length,score=correct*10,weak=Object.entries(topicMap).filter(([t,v])=>v.score<60).map(([t])=>t),result={domain:currentDomain,score,correct,weak,topics:topicMap,date:new Date().toLocaleDateString()};lastResult=result;user.history=user.history||[];user.history.push(result);saveUser();renderResults(result);showPage("results")}
+function renderResults(r){$("resultSubtitle").textContent=r.domain+" · "+r.date;$("scoreNum").textContent=r.score+"%";$("scoreCircle").style.setProperty("--score",r.score*3.6+"deg");$("correctNum").textContent=r.correct;$("incorrectNum").textContent=10-r.correct;$("resultTitle").textContent=r.score>=80?"Excellent progress!":r.score>=60?"Good effort — keep practicing!":"A great starting point for growth."; $("resultFeedback").textContent=r.score>=80?"You have a strong grasp of this assessment. Review any missed questions to keep your skills sharp.": "Your results highlight topics where focused practice can make a difference. Your study plan is ready below.";$("topicResults").innerHTML=Object.entries(r.topics).map(([t,v])=>`<div class="topic-row"><span>${t}</span><div class="progress"><span style="width:${v.score}%;background:${v.score<60?'#e56b7b':v.score<80?'#e6ad49':'#20a47b'}"></span></div><b>${v.score}%</b></div>`).join("");$("resultPriorities").innerHTML=r.weak.length?r.weak.map(t=>`<p><span class="tag weak">NEEDS PRACTICE</span> <b>${t}</b></p>`).join(""):'<p class="success notice">No weak topics detected in this attempt. Keep learning and retest later.</p>'}
+function renderPlan(){let h=user?.history||[];if(!h.length){$("planContent").innerHTML='<div class="panel empty"><h3>Your personalized plan will appear here</h3><p class="muted">Complete an assessment to identify the topics you should focus on.</p><button class="btn primary" onclick="showPage(\'domains\')">Take your first assessment</button></div>';return}let latest=h[h.length-1],weak=latest.weak;if(!weak.length){$("planContent").innerHTML=`<div class="panel"><h3>Great work! 🎉</h3><p class="muted">No topics fell below 60% in your latest ${latest.domain} assessment. Keep your knowledge fresh with a retest.</p><button class="btn primary" onclick="startAssessment('${latest.domain}')">Retest ${latest.domain}</button></div>`;return}let suggestions={"Variables and Data Types":["Review data types, declarations and type conversion.","https://www.learn-c.org/"],"Operators":["Practice arithmetic, logical and relational operators.","https://www.learn-c.org/"],"Conditional Statements":["Trace if/else and switch decisions using small examples.","https://www.learn-c.org/"],"Loops":["Dry-run for, while and do-while loops; practice nested loops.","https://www.learn-c.org/"],"Arrays":["Practice indexing, traversal and finding min/max values.","https://www.learn-c.org/"],"Strings":["Practice string traversal and standard library functions.","https://www.learn-c.org/"],"Pointers":["Review addresses, dereferencing and pointer arithmetic with diagrams.","https://www.learn-c.org/"],"Functions":["Practice function declarations, arguments, return values and recursion.","https://www.learn-c.org/"],"Structures and Unions":["Compare structure and union memory; write small record programs.","https://www.learn-c.org/"],"File Handling":["Practice opening, reading, writing and closing files.","https://www.learn-c.org/"],"Dynamic Memory Allocation":["Practice malloc, calloc, realloc and free with safe examples.","https://www.learn-c.org/"]};let html=weak.map((t,i)=>{let info=suggestions[t]||["Review the core concept, then solve 3 beginner exercises.","https://developer.mozilla.org/"];return `<div class="card plan-item"><div class="feature-icon">${i+1}</div><div style="flex:1"><span class="tag weak">PRIORITY ${i+1}</span><h3>${t}</h3><p class="muted">${info[0]}</p><p class="small"><b>Why this topic?</b> Your latest assessment score was ${latest.topics[t].score}%, below the 60% target.</p><a class="resource" href="${info[1]}" target="_blank" rel="noopener">Open free learning resource ↗</a><div style="margin-top:13px"><label class="small"><input type="checkbox" onchange="markTask(this)"> Mark learning task complete</label></div></div></div>`}).join("");$("planContent").innerHTML=`<div class="panel" style="margin-bottom:17px"><div class="qtop"><div><b>${latest.domain} improvement plan</b><p class="muted small">Generated from your latest assessment · ${latest.date}</p></div><span class="tag weak">${weak.length} focus topics</span></div><p class="muted">Recommended order: work through each priority, complete the learning task, then retake the assessment to measure improvement.</p></div><div class="plan-list">${html}</div><div class="panel" style="margin-top:17px"><h3>Ready to measure your progress?</h3><p class="muted">Take another 10-question assessment and compare your new score with your previous attempt.</p><button class="btn primary" onclick="startAssessment('${latest.domain}')">Retake assessment →</button></div>`}
+function markTask(el){if(el.checked)toast("Task marked complete for this session.")}
+function renderHistory(){let h=user?.history||[];$("historyContent").innerHTML=h.length?`<table style="width:100%;border-collapse:collapse;text-align:left"><tr><th style="padding:10px">Domain</th><th>Date</th><th>Score</th><th>Focus topics</th></tr>${h.slice().reverse().map(x=>`<tr style="border-top:1px solid var(--line)"><td style="padding:12px 10px">${x.domain}</td><td>${x.date}</td><td><b>${x.score}%</b></td><td>${x.weak.length?x.weak.join(", "):"None"}</td></tr>`).join("")}</table>`:'<div class="empty"><h3>No assessment history yet</h3><p class="muted">Your completed assessments will appear here.</p></div>'}
+function toast(msg){let t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+$("domainGrid").innerHTML=Object.entries(domains).map(([name,d])=>`<div class="card domain-card"><div class="feature-icon">${d.icon}</div><div><h3>${name}</h3><p>${d.desc}</p><div class="meta">${d.topics.length} topics · 10 questions</div><button class="btn primary" onclick="startAssessment('${name}')">Start assessment →</button></div></div>`).join("");
+try{let saved=JSON.parse(localStorage.getItem("lm_current")||"null");if(saved){user=saved;showPage("dashboard")}else showPage("home")}catch(e){showPage("home")}
+</script>
+</body></html>
